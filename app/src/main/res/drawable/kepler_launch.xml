@@ -1,0 +1,6 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/kepler_space" />
+    <item>
+        <bitmap android:src="@drawable/kepler_mark_legacy" android:gravity="center" />
+    </item>
+</layer-list>

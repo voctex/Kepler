@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="144" android:viewportHeight="144">
+    <group android:pivotX="72" android:pivotY="72" android:scaleX="0.9" android:scaleY="0.9">
+        <!-- The far arc passes behind the K. -->
+        <group android:pivotX="72" android:pivotY="72" android:rotation="-26">
+            <path android:fillColor="#00000000" android:strokeColor="#398BA9"
+                android:strokeWidth="2.2" android:pathData="M27,72 C27,52 117,52 117,72" />
+        </group>
+        <path android:fillColor="#F3FAFF"
+            android:pathData="M52,43 H64 V68 L84,43 H99 L76,71 L100,101 H84 L64,75 V101 H52 Z" />
+        <group android:pivotX="72" android:pivotY="72" android:rotation="-26">
+            <path android:fillColor="#00000000" android:strokeColor="#0B1229"
+                android:strokeWidth="7" android:pathData="M27,72 C27,92 117,92 117,72" />
+            <path android:fillColor="#00000000" android:strokeColor="#5CE6E1"
+                android:strokeWidth="3" android:pathData="M27,72 C27,92 117,92 117,72" />
+            <path android:fillColor="#FFB65C" android:pathData="M110,72 a6,6 0,1 0,12 0 a6,6 0,1 0,-12 0" />
+        </group>
+        <path android:fillColor="#80F1EF" android:pathData="M37,52 Q38,58 43,59 Q38,60 37,66 Q36,60 31,59 Q36,58 37,52" />
+    </group>
+</vector>

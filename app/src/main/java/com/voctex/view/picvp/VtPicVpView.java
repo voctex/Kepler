@@ -3,7 +3,7 @@ package com.voctex.view.picvp;
 import android.annotation.TargetApi;
 import android.content.Context;
 import android.graphics.Color;
-import android.support.v4.view.ViewPager;
+import androidx.viewpager.widget.ViewPager;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -189,17 +189,10 @@ public class VtPicVpView extends LinearLayout implements View.OnClickListener, V
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.pic_vp_left: {
-                viewPager.setCurrentItem(currentIndex - 1, false);
-                break;
-            }
-            case R.id.pic_vp_right: {
-                viewPager.setCurrentItem(currentIndex + 1, false);
-                break;
-            }
+        if (v.getId() == R.id.pic_vp_left) {
+            viewPager.setCurrentItem(currentIndex - 1, false);
+        } else if (v.getId() == R.id.pic_vp_right) {
+            viewPager.setCurrentItem(currentIndex + 1, false);
         }
     }
-
-
 }

@@ -1,11 +1,11 @@
 //package com.voctex.lifecycle;
 //
-//import android.arch.lifecycle.ViewModelProviders;
+//import androidx.lifecycle.ViewModelProvider;
 //import android.content.Context;
 //import android.net.Uri;
 //import android.os.Bundle;
-//import android.support.annotation.Nullable;
-//import android.support.v4.app.Fragment;
+//import androidx.annotation.Nullable;
+//import androidx.fragment.app.Fragment;
 //import android.view.LayoutInflater;
 //import android.view.View;
 //import android.view.ViewGroup;
@@ -43,7 +43,7 @@
 //    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
 //        super.onActivityCreated(savedInstanceState);
 //        String userId = getArguments().getString(UID_KEY);
-//        viewModel = ViewModelProviders.of(this).get(UserViewModel.class);
+//        viewModel = new ViewModelProvider(this).get(UserViewModel.class);
 //        viewModel.init(userId);
 //
 //        viewModel.getUser().observe(this, user -> {

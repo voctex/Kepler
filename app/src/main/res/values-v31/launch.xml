@@ -1,0 +1,7 @@
+<resources>
+    <style name="KeplerLaunch" parent="AppBaseTheme.Main">
+        <item name="android:windowBackground">@color/kepler_space</item>
+        <item name="android:windowSplashScreenBackground">@color/kepler_space</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/kepler_mark</item>
+    </style>
+</resources>

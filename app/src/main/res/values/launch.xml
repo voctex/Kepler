@@ -1,0 +1,6 @@
+<resources>
+    <color name="kepler_space">#0B1229</color>
+    <style name="KeplerLaunch" parent="AppBaseTheme.Main">
+        <item name="android:windowBackground">@drawable/kepler_launch</item>
+    </style>
+</resources>

@@ -2,13 +2,12 @@ package com.voctex;
 
 import android.content.res.TypedArray;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.design.internal.NavigationMenuView;
-import android.support.design.widget.NavigationView;
-import android.support.v4.app.FragmentTabHost;
-import android.support.v4.widget.DrawerLayout;
-import android.support.v7.app.ActionBarDrawerToggle;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import com.google.android.material.navigation.NavigationView;
+import androidx.fragment.app.FragmentTabHost;
+import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.appcompat.app.ActionBarDrawerToggle;
+import androidx.appcompat.widget.Toolbar;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -48,6 +47,7 @@ public class MainActivity extends UniversalActivity implements View.OnClickListe
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        setTheme(R.style.AppBaseTheme_Main);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -89,7 +89,8 @@ public class MainActivity extends UniversalActivity implements View.OnClickListe
 
         navigationView = ((NavigationView) findViewById(R.id.navigation_view));
         //隐藏NavigationView的滚动条
-        removeNavigationViewScrollbar(navigationView);
+        View menu = navigationView.getChildAt(0);
+        if (menu != null) menu.setVerticalScrollBarEnabled(false);
         navigationView.setNavigationItemSelectedListener(new NavigationView.OnNavigationItemSelectedListener() {
             @Override
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
@@ -103,7 +104,7 @@ public class MainActivity extends UniversalActivity implements View.OnClickListe
             }
         });
 
-        LinearLayout headerLayout = (LinearLayout) navigationView.getHeaderView(0);
+        View headerLayout = navigationView.getHeaderView(0);
         headerLayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -201,14 +202,5 @@ public class MainActivity extends UniversalActivity implements View.OnClickListe
         }
 
         return view;
-    }
-
-    private void removeNavigationViewScrollbar(NavigationView navigationView) {
-        if (navigationView != null) {
-            NavigationMenuView navigationMenuView = (NavigationMenuView) navigationView.getChildAt(0);
-            if (navigationMenuView != null) {
-                navigationMenuView.setVerticalScrollBarEnabled(false);
-            }
-        }
     }
 }

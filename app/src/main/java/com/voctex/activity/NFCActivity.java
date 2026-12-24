@@ -6,7 +6,8 @@ import android.content.IntentFilter;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.nfc.tech.MifareClassic;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.CheckBox;
@@ -67,7 +68,8 @@ public class NFCActivity extends BaseActivity {
                 NfcAdapter.ACTION_TECH_DISCOVERED), };
         //创建一个 PendingIntent 对象, 这样Android系统就能在一个tag被检测到时定位到这个对象
         mPendingIntent = PendingIntent.getActivity(this, 0, new Intent(this,
-                getClass()).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), 0);
+                getClass()).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
     }
 
 
@@ -81,7 +83,9 @@ public class NFCActivity extends BaseActivity {
     @Override
     public void onNewIntent(Intent intent) {
 
+        super.onNewIntent(intent);
         tag = intent.getParcelableExtra(NfcAdapter.EXTRA_TAG);
+        if (tag == null) return;
         Toast.makeText(this, ""+tag.toString(), Toast.LENGTH_LONG).show();
 //        return;
         String data = readTag(tag);

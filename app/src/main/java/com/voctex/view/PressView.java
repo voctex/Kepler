@@ -68,24 +68,17 @@ public class PressView extends View {
 
         for (int i = 0; i < count; i++) {
             int attr = a.getIndex(i);
-            switch (attr) {
-                case R.styleable.press_view_tc_textColor:
-                    textColor = a.getColor(attr, textColor);
-                    break;
-                case R.styleable.press_view_tc_textSize:
-                    textSize = a.getDimensionPixelSize(attr, (int) TypedValue.applyDimension(
-                            TypedValue.COMPLEX_UNIT_SP, 16, getResources().getDisplayMetrics()));
-                    break;
-                case R.styleable.press_view_tc_text:
-                    text = "" + a.getString(attr);
-                    break;
-                case R.styleable.press_view_tc_normalColor:
-                    normalColor = a.getColor(attr, normalColor);
-                    break;
-                case R.styleable.press_view_tc_selectColor:
-                    selectColor = a.getColor(attr, selectColor);
-                    break;
-
+            if (attr == R.styleable.press_view_tc_textColor) {
+                textColor = a.getColor(attr, textColor);
+            } else if (attr == R.styleable.press_view_tc_textSize) {
+                textSize = a.getDimensionPixelSize(attr, (int) TypedValue.applyDimension(
+                        TypedValue.COMPLEX_UNIT_SP, 16, getResources().getDisplayMetrics()));
+            } else if (attr == R.styleable.press_view_tc_text) {
+                text = "" + a.getString(attr);
+            } else if (attr == R.styleable.press_view_tc_normalColor) {
+                normalColor = a.getColor(attr, normalColor);
+            } else if (attr == R.styleable.press_view_tc_selectColor) {
+                selectColor = a.getColor(attr, selectColor);
             }
         }
         a.recycle();

@@ -1,7 +1,7 @@
 //package com.voctex.lifecycle;
 //
-//import android.arch.lifecycle.LiveData;
-//import android.arch.lifecycle.MutableLiveData;
+//import androidx.lifecycle.LiveData;
+//import androidx.lifecycle.MutableLiveData;
 //
 //import com.voctex.lifecycle.bean.UserBean;
 //import com.voctex.lifecycle.database.UserDao;

@@ -3,17 +3,18 @@ package com.voctex.fragment;
 
 import android.content.Intent;
 import android.graphics.Color;
-import android.support.v4.app.Fragment;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.app.AppCompatDelegate;
-import android.support.v7.widget.DefaultItemAnimator;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
+import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
+import androidx.recyclerview.widget.DefaultItemAnimator;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.voctex.R;
@@ -109,10 +110,10 @@ public class FirstFragment extends BaseFragment implements OnBannerImgShowListen
                 .fitCenter()
 //              .transform(new GlideCircleTransform((Context) obj))
                 .priority(Priority.NORMAL)
-                .diskCacheStrategy(DiskCacheStrategy.SOURCE)
-                .placeholder(R.mipmap.pic_banner_load)
-                .error(R.mipmap.pic_banner_load)
-                .crossFade()
+                .diskCacheStrategy(DiskCacheStrategy.DATA)
+                .placeholder(com.voctex.banner.R.mipmap.pic_banner_load)
+                .error(com.voctex.banner.R.mipmap.pic_banner_load)
+                .transition(DrawableTransitionOptions.withCrossFade())
                 .into(imageView);
     }
 

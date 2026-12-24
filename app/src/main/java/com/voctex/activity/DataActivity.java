@@ -149,12 +149,9 @@ public class DataActivity extends BaseActivity implements View.OnClickListener {
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.content_layout: {
-                VtToast.s(this, "恭喜你，可以点击到我");
-                VtLog.i("恭喜你，可以点击到我");
-                break;
-            }
+        if (v.getId() == R.id.content_layout) {
+            VtToast.s(this, "恭喜你，可以点击到我");
+            VtLog.i("恭喜你，可以点击到我");
         }
     }
 }

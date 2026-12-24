@@ -28,13 +28,6 @@
         <item name="android:windowContentOverlay">@null</item>
     </style>
 
-    <!--全屏展示的activity样式-->
-    <style name="AppBaseTheme.Fullscreen" parent="AppBaseTheme">
-        <item name="windowNoTitle">true</item>
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentOverlay">@null</item>
-    </style>
-
     <!--项目唯一主界面样式，窗体不透明-->
     <style name="AppBaseTheme.Main" parent="AppBaseTheme">
         <item name="android:windowIsTranslucent">false</item>

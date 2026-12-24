@@ -38,8 +38,7 @@ public class RxJavaActivity extends BaseActivity implements View.OnClickListener
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()){
-            case R.id.rx_main_click:{
+        if (v.getId() == R.id.rx_main_click) {
 //                Observable.just("弹出消息").subscribe(new Action1<String>() {
 //                    @Override
 //                    public void call(String s) {
@@ -47,32 +46,30 @@ public class RxJavaActivity extends BaseActivity implements View.OnClickListener
 //                    }
 //                });
 
-                Observable<String> observable=Observable.create(new Observable.OnSubscribe<String>() {
-                    @Override
-                    public void call(Subscriber<? super String> subscriber) {
-                        subscriber.onNext("haha");
-                    }
-                });
+            Observable<String> observable=Observable.create(new Observable.OnSubscribe<String>() {
+                @Override
+                public void call(Subscriber<? super String> subscriber) {
+                    subscriber.onNext("haha");
+                }
+            });
 
-                Subscriber<String> subscriber=new Subscriber<String>() {
-                    @Override
-                    public void onCompleted() {
+            Subscriber<String> subscriber=new Subscriber<String>() {
+                @Override
+                public void onCompleted() {
 
-                    }
+                }
 
-                    @Override
-                    public void onError(Throwable e) {
+                @Override
+                public void onError(Throwable e) {
 
-                    }
+                }
 
-                    @Override
-                    public void onNext(String s) {
-                        VtToast.s(mContext,"context is "+s);
-                    }
-                };
-                observable.subscribe(subscriber);
-                break;
-            }
+                @Override
+                public void onNext(String s) {
+                    VtToast.s(mContext,"context is "+s);
+                }
+            };
+            observable.subscribe(subscriber);
         }
     }
 }
