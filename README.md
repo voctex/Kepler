@@ -1,8 +1,132 @@
+<p align="center">
+  <img src="Pics/kepler-logo.png" width="96" alt="Kepler 标志">
+</p>
+
 # Kepler
 
-Kepler 是一个用 Java 编写的 Android UI 示例应用，基于 AndroidX 和 Material Components。你可以在同一个应用里对比自定义控件与 Material 组件的实现，查看主题切换、滑动分页、列表布局和动画效果。
+Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 Android 示例应用。你可以用它记录本地备忘录，也可以从源码了解底部导航、滑动分页、自定义绘制和 Room 数据持久化。
 
-第一次运行时，打开 **推荐 → 进入Toolbar界面**，左右滑动即可对比线性列表、双列网格和瀑布流。想看自定义绘制，可以直接切到 **分类**。
+[快速运行](#快速运行) · [使用备忘录](#使用备忘录) · [使用汇率转换](#使用汇率转换) · [项目架构](#项目架构) · [源码导航](#源码导航) · [构建与测试](#构建与测试)
+
+## 当前功能
+
+点击底部标签或左右滑动即可切换页面。首页支持日间和夜间配色。
+
+| 标签 | 当前内容 |
+| --- | --- |
+| 推荐 | 默认打开，提供**备忘录**、**汇率转换**和**更多功能**入口 |
+| 分类 | 按日常、界面和动效浏览 10 个功能，点星标收藏常用入口 |
+| 日历 | 按最后修改日期查看和编辑备忘录，有记录的日期下方带圆点 |
+| 个人 | 编辑昵称和签名、查看记录统计、打开备忘录或日历、选择外观主题 |
+
+## 快速运行
+
+准备 **JDK 17** 和 **Android SDK Platform 37**。项目使用自带的 [Gradle Wrapper](gradle/wrapper/gradle-wrapper.properties)，首次同步需要联网下载依赖。
+
+### Android Studio
+
+1. 打开仓库根目录，将 Gradle JDK 设为 17，在 SDK Manager 中确认已安装 API 37 平台和 Android SDK Build-Tools。
+2. 同步完成后，在 **Build Variants** 中为 `app` 选择 `keplerDebug`。
+3. 选择模拟器或已连接的 Android 设备，运行 `app`。启动后应看到「推荐」页的「备忘录」「汇率转换」和「更多功能」卡片。
+
+### 命令行
+
+在仓库根目录执行命令。将 `JAVA_HOME` 指向 JDK 17，通过 `ANDROID_HOME` 或本地 `local.properties` 中的 `sdk.dir` 指定 Android SDK 路径。
+
+**Windows PowerShell**
+
+```powershell
+.\gradlew.bat :app:assembleKeplerDebug
+```
+
+**macOS / Linux**
+
+```bash
+./gradlew :app:assembleKeplerDebug
+```
+
+构建成功后，APK 位于 `app/build/outputs/apk/kepler/debug/app-kepler-debug.apk`。如需安装，启动模拟器或连接设备，将上面命令中的任务替换为 `:app:installKeplerDebug`。安装后打开「克卜勒」（Kepler）。
+
+## 分类与收藏
+
+打开 **分类**，点击卡片进入功能，点击右上角的星标可以收藏或取消收藏。点击 **收藏** 只看已保存的入口。收藏保存在本机，重启应用后仍可使用。
+
+| 分组 | 功能 |
+| --- | --- |
+| 日常 | 备忘录、日历、汇率转换 |
+| 界面 | 滑动标签、列表布局、折叠工具栏、联系人示例 |
+| 动效 | 水波与圆弧、加载动画、旋转动画 |
+
+## 使用备忘录
+
+1. 打开 **推荐 → 备忘录 → 新建**。列表为空时也可以点「写下第一条备忘录」。
+2. 填写标题或正文，点击 **保存**。两项不能同时为空。仅填写正文时，列表标题显示为「无标题」。
+3. 在列表中查看标题、正文摘要和修改时间。最近修改的记录排在最前面。
+4. 点击任意记录查看全文。修改后点击 **保存**，或点击 **删除** 并确认。带着未保存的修改返回时，应用会询问是否放弃修改。
+
+备忘录保存在应用本地的 SQLite 数据库 `notes.db` 中。退出后重新打开备忘录，即可检查已保存的记录。应用未提供跨设备同步功能。
+
+在[日历](app/src/main/java/com/voctex/feature/notes/CalendarFragment.java)中，点击日期切换当天的记录。左右箭头切换周，点击顶部日期可跳到指定日期，点击「今天」返回当天。每条备忘录只显示在最后修改的日期下，跨天编辑并保存后会移到今天。
+
+## 个人资料与外观
+
+点击[个人页](app/src/main/java/com/voctex/feature/profile/ProfileFragment.java)顶部的资料卡即可修改昵称和签名，清空后保存可恢复默认文案。资料保存在本机，无需登录。
+
+卡片显示备忘录总数、今日更新条数和全部正文字数。同一条备忘录当天多次修改只计一次。字数包含空格和换行，不含标题。
+
+在 **个人 → 外观主题** 选择跟随系统、浅色或深色。这里与「更多功能」的主题切换共用设置，重启后仍然生效。
+
+## 使用汇率转换
+
+打开 **推荐 → 汇率转换**，选择原币种和目标币种，输入金额即可查看结果。点击「互换币种」可切换方向。金额在本机计算。
+
+首次获取汇率需要联网。页面通过 [Frankfurter](https://frankfurter.dev/) 获取欧洲央行参考汇率，并显示数据日期。缓存超过一小时后再次打开页面会自动更新，也可点击「刷新」。更新失败时仍可使用上次保存的汇率。
+
+## 项目架构
+
+Kepler 使用单个 Android 应用模块，保留 Java 和 XML 布局。源码根包为 `com.voctex`，按职责分为四个目录。
+
+| 包 | 职责 |
+| --- | --- |
+| [app](app/src/main/java/com/voctex/app) | `KeplerApplication` 恢复主题，按需创建应用级备忘录仓库 |
+| [feature](app/src/main/java/com/voctex/feature) | 按首页、分类、备忘录、个人、汇率和示例组织界面及状态。日历与备忘录共用数据模型，位于 `feature.notes` |
+| [data](app/src/main/java/com/voctex/data) | 仓库、Room 实体和 DAO、汇率请求、缓存与换算 |
+| [core](app/src/main/java/com/voctex/core) | 共享控件、导航请求、示例基类和通用工具 |
+
+以编辑备忘录为例，页面提交操作，ViewModel 在工作线程调用仓库，界面观察 LiveData 并更新列表。
+
+```mermaid
+flowchart LR
+    A[备忘录与日历] --> B[NotesViewModel]
+    C[个人页] --> D[ProfileViewModel]
+    B --> E[NotesRepository]
+    D --> E
+    E --> F[Room NoteDao]
+    F --> G[(notes.db)]
+    B -. LiveData .-> A
+    D -. LiveData .-> C
+```
+
+首页通过 `ViewPager2` 和 `TabLayoutMediator` 管理标签。分类与个人页通过 [HomeNavigation](app/src/main/java/com/voctex/core/ui/HomeNavigation.java) 发送 Fragment Result，由首页执行切换。首页、推荐卡片、备忘录和汇率界面使用 View Binding。原有轮播库和部分分页示例仍使用 AndroidX ViewPager。
+
+**数据库升级**沿用 `notes.db`。从 SQLite v1 升级到 Room v2 时，[迁移代码](app/src/main/java/com/voctex/data/notes/NotesDatabase.java) 只添加修改时间索引，保留旧表、主键、正文及自增序列。后续修改实体时，请同步维护数据库版本、升级路径、[导出结构](app/schemas/com.voctex.data.notes.NotesDatabase/2.json)和迁移测试。
+
+## 源码导航
+
+| 想了解的功能 | 从这里开始 |
+| --- | --- |
+| 底部导航和侧边抽屉 | [MainActivity](app/src/main/java/com/voctex/feature/home/MainActivity.java) 绑定 `TabLayout`、`ViewPager2` 和 [首页布局](app/src/main/res/layout/activity_main.xml) |
+| 推荐页入口 | 在 [推荐页布局](app/src/main/res/layout/fragment_recommendations.xml) 添加视图，在 [RecommendationsFragment](app/src/main/java/com/voctex/feature/home/RecommendationsFragment.java) 的 `onViewCreated()` 绑定点击事件。新 Activity 还需在 [AndroidManifest.xml](app/src/main/AndroidManifest.xml) 注册 |
+| 备忘录界面 | [NotesActivity](app/src/main/java/com/voctex/feature/notes/NotesActivity.java) 管理[列表和编辑页](app/src/main/res/layout/activity_notes.xml)、[列表项](app/src/main/res/layout/item_note.xml)及未保存提示 |
+| 汇率转换 | [CurrencyActivity](app/src/main/java/com/voctex/feature/currency/CurrencyActivity.java) 处理金额和币种选择，[CurrencyViewModel](app/src/main/java/com/voctex/feature/currency/CurrencyViewModel.java) 通过 [CurrencyRepository](app/src/main/java/com/voctex/data/currency/CurrencyRepository.java) 获取和缓存汇率，[ExchangeRates](app/src/main/java/com/voctex/data/currency/ExchangeRates.java) 负责换算 |
+| 数据读写 | [NotesViewModel](app/src/main/java/com/voctex/feature/notes/NotesViewModel.java) 在后台串行执行任务。[NotesRepository](app/src/main/java/com/voctex/data/notes/NotesRepository.java) 为列表读取前 160 个字符，打开记录时再按主键取全文 |
+| 分类与收藏 | [CategoriesFragment](app/src/main/java/com/voctex/feature/categories/CategoriesFragment.java) 管理分组、星标和跳转。打开预览时才播放 [CircleWaveView](app/src/main/java/com/voctex/core/widget/CircleWaveView.java) 和 [ExpandingRingView](app/src/main/java/com/voctex/core/widget/ExpandingRingView.java) |
+| 主题和图标 | [日间配色](app/src/main/res/values/colors.xml) · [夜间配色](app/src/main/res/values-night/colors.xml) · [矢量标志](app/src/main/res/drawable-v21/kepler_mark.xml) · [位图](Pics/kepler-logo.png) |
+
+<details>
+<summary>更多功能与早期版本动图</summary>
+
+打开 **推荐 → 更多功能**，即可查看本地图片轮播和下列示例。[MoreFeaturesActivity](app/src/main/java/com/voctex/feature/examples/menu/MoreFeaturesActivity.java) 加载原推荐页的 [FeatureMenuFragment](app/src/main/java/com/voctex/feature/examples/menu/FeatureMenuFragment.java)。以下动图来自早期版本。
 
 <p>
   <img src="Pics/gif/kpl1.gif" width="30%" alt="Kepler 早期版本演示一">
@@ -10,50 +134,24 @@ Kepler 是一个用 Java 编写的 Android UI 示例应用，基于 AndroidX 和
   <img src="Pics/gif/kpl3.gif" width="30%" alt="Kepler 早期版本演示三">
 </p>
 
-以上动图录自早期版本，当前菜单见[示例导航](#示例导航)。
-
-## 快速运行
-
-1. 安装 JDK 17，在 Android Studio 的 SDK Manager 中安装 Android SDK Platform 37 和 Build Tools 36.0.0。
-2. 用 Android Studio 打开仓库根目录，使用项目自带的 Gradle Wrapper，将 Gradle JDK 设为 17。
-3. 等待同步完成，选择 `app` 模块的 `keplerDebug` 变体，在模拟器或已连接的设备上运行。
-
-也可以在仓库根目录使用命令行。确保 `JAVA_HOME` 指向 JDK 17，并通过 `ANDROID_HOME` 或本地 `local.properties` 中的 `sdk.dir` 指定 Android SDK 路径。
-
-```bash
-# macOS 可用此命令选择 JDK 17
-export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
-
-# 构建 Debug APK，无需连接设备
-./gradlew :app:assembleKeplerDebug
-
-# 安装到已启动的模拟器或已连接的设备
-./gradlew :app:installKeplerDebug
-```
-
-Windows 下将 `./gradlew` 换成 `.\gradlew.bat`。Debug APK 位于 `app/build/outputs/apk/kepler/debug/app-kepler-debug.apk`，安装后打开 **Kepler** 即可。
-
-## 示例导航
-
-[MainActivity](app/src/main/java/com/voctex/MainActivity.java) 使用 `FragmentTabHost` 管理底部四个标签页，用 `DrawerLayout` 和 `NavigationView` 实现侧边抽屉。默认打开「推荐」（Recommend），下表按页面中的菜单顺序排列。
-
-| 推荐页菜单 | 可以观察到的效果 | 源码入口 |
+| 菜单 | 可以观察到的效果 | 源码入口 |
 | --- | --- | --- |
-| 切换主题 | 切换日间与夜间模式，保存选择并重建页面 | [FirstFragment](app/src/main/java/com/voctex/fragment/FirstFragment.java) |
-| SlideTabView的展示 | 在四个页面间滑动，查看自定义标签与 ViewPager 的联动 | [SlideTabUIA](app/src/main/java/com/voctex/activity/SlideTabUIA.java) · [自定义控件](app/src/main/java/com/voctex/view/slidetab) |
-| LoadingView的展示 | 先显示加载动画，约 6 秒后切换到空数据提示 | [DataActivity](app/src/main/java/com/voctex/activity/DataActivity.java) · [LoadOperate](app/src/main/java/com/voctex/tools/LoadOperate.java) |
-| 进入Toolbar界面 | 切换三种 RecyclerView 布局，查看 TabLayout 与 ViewPager 联动及 Palette 取色 | [TabLayoutUIA](app/src/main/java/com/voctex/ui/tablayout/view/TabLayoutUIA.java) · [分页实现](app/src/main/java/com/voctex/ui/tablayout/view) |
-| 进入CollapsingToolbar界面 | 上下滚动，观察工具栏折叠与展开 | [CollapsingToolbarUIA](app/src/main/java/com/voctex/ui/tablayout/view/CollapsingToolbarUIA.java) |
-| 进入联系人界面 | 演示读取联系人权限申请，列表使用模拟数据。点击悬浮按钮可触发 Snackbar | [ContactActivity](app/src/main/java/com/voctex/contacts/ContactActivity.java) |
-| 进入动画界面 | 查看图片旋转动画 | [AnimationActivity](app/src/main/java/com/voctex/activity/AnimationActivity.java) |
+| 切换主题 | 切换日间与夜间模式，保存选择并重建页面 | [FeatureMenuFragment](app/src/main/java/com/voctex/feature/examples/menu/FeatureMenuFragment.java) |
+| 滑动标签 · SlideTabView | 在四个页面间滑动，查看自定义标签与 ViewPager 的联动 | [SlidingTabsActivity](app/src/main/java/com/voctex/feature/examples/tabs/SlidingTabsActivity.java) · [自定义控件](app/src/main/java/com/voctex/core/widget/slidetab) |
+| 加载动画 · LoadingView | 先显示加载动画，约 6 秒后切换到空数据提示 | [LoadingDemoActivity](app/src/main/java/com/voctex/feature/examples/animation/LoadingDemoActivity.java) |
+| 工具栏与分页 · Toolbar | 切换三种 RecyclerView 布局，查看 TabLayout 与 ViewPager 联动及 Palette 取色 | [LayoutGalleryActivity](app/src/main/java/com/voctex/feature/examples/gallery/view/LayoutGalleryActivity.java) · [分页实现](app/src/main/java/com/voctex/feature/examples/gallery/view) |
+| 折叠工具栏 · CollapsingToolbar | 上下滚动，观察工具栏折叠与展开 | [CollapsingToolbarActivity](app/src/main/java/com/voctex/feature/examples/gallery/view/CollapsingToolbarActivity.java) |
+| 联系人 | 演示读取联系人权限申请，列表使用模拟数据。点击悬浮按钮可触发 Snackbar | [ContactsDemoActivity](app/src/main/java/com/voctex/feature/examples/contacts/ContactsDemoActivity.java) |
+| 旋转动画 | 查看图片旋转动画 | [RotationDemoActivity](app/src/main/java/com/voctex/feature/examples/animation/RotationDemoActivity.java) |
+| RxJava | 查看响应式编程示例 | [RxJavaActivity](app/src/main/java/com/voctex/feature/examples/rx/RxJavaActivity.java) |
 
-「分类」（Classify）在 [SecondFragment](app/src/main/java/com/voctex/fragment/SecondFragment.java) 中启动 [CircleWaveView](app/src/main/java/com/voctex/view/CircleWaveView.java) 和 [BestArcView](app/src/main/java/com/voctex/view/BestArcView.java)。「搜索」和「个人」目前是空白占位页。[RxJava 示例](app/src/main/java/com/voctex/rx/uia/RxJavaActivity.java) 保留在源码中，首页未提供入口。
-
-**首页轮播只显示占位图？** [FirstFragment](app/src/main/java/com/voctex/fragment/FirstFragment.java) 使用 Glide 4 加载早期的 HTTP 图片链接。图片失效或明文请求受限时，可将 `imgs` 数组替换为可访问的 HTTPS 图片地址。
+</details>
 
 ## 构建与测试
 
-项目使用 [Gradle 9.9.4](gradle/wrapper/gradle-wrapper.properties) 和 [Android Gradle Plugin 9.5.3](build.gradle)。[应用模块](app/build.gradle) 的 `minSdk` 为 15，`compileSdk` 和 `targetSdk` 均为 37。
+项目使用 [Gradle 9.9.4](gradle/wrapper/gradle-wrapper.properties) 和 [Android Gradle Plugin 9.5.3](build.gradle)。[应用模块](app/build.gradle) 配置为 `minSdk 15`、`compileSdk 37`、`targetSdk 37`，使用 JDK 17 编译。
+
+下表使用 macOS / Linux 命令。Windows PowerShell 下将 `./gradlew` 替换为 `.\gradlew.bat`。
 
 | 任务 | 命令 |
 | --- | --- |
@@ -63,14 +161,23 @@ Windows 下将 `./gradlew` 换成 `.\gradlew.bat`。Debug APK 位于 `app/build/
 | 在模拟器或设备上运行仪器测试 | `./gradlew :app:connectedKeplerDebugAndroidTest` |
 | 构建未签名的 Release APK | `./gradlew :app:assembleKeplerRelease` |
 
-[LaunchTest](app/src/test/java/com/voctex/LaunchTest.java) 覆盖启动与页面重建、中文夜间模式、底部导航和两种滑动分页。指定 `robolectricJdk` 只影响测试进程，应用仍由 JDK 17 编译。[设备测试](app/src/androidTest/java/com/voctex/ApplicationTest.java) 当前校验应用包名 `com.voctex`。
+`-ProbolectricJdk=21` 只改变测试进程使用的 JDK。前两项测试无需连接设备。
 
-## 开发与维护
+- [LaunchTest](app/src/test/java/com/voctex/feature/home/LaunchTest.java) 覆盖启动、页面重建、中文夜间模式、推荐页入口和分页联动。
+- [CurrencyTest](app/src/test/java/com/voctex/feature/currency/CurrencyTest.java) 覆盖汇率校验、金额舍入、币种互换、离线换算和页面恢复。
+- [MoreFeaturesTest](app/src/test/java/com/voctex/feature/examples/menu/MoreFeaturesTest.java) 覆盖轮播、示例跳转、主题切换和加载状态。
+- [CategoryTest](app/src/test/java/com/voctex/feature/categories/CategoryTest.java) 覆盖分组筛选、收藏恢复、卡片跳转和重复开关动画预览。
+- [NotesMigrationTest](app/src/test/java/com/voctex/data/notes/NotesMigrationTest.java) 覆盖从旧版 SQLite 数据库原地升级到 Room。
+- [NotesTest](app/src/test/java/com/voctex/feature/notes/NotesTest.java) 覆盖数据库重开、列表排序、长文编辑、草稿恢复和删除确认。
+- [ProfileTest](app/src/test/java/com/voctex/feature/profile/ProfileTest.java) 覆盖资料保存、统计刷新、快捷入口与主题选择。
+- [ApplicationTest](app/src/androidTest/java/com/voctex/ApplicationTest.java) 在设备上校验应用包名 `com.voctex`。
 
-- **添加首页示例**时，在 [arrays.xml](app/src/main/res/values/arrays.xml) 的 `first_recycler_list` 末尾追加标题，并在 [FirstFragment.onItemClick](app/src/main/java/com/voctex/fragment/FirstFragment.java) 中处理对应位置。菜单按下标分发，调整顺序时需同步更新。新增 Activity 还需在 [AndroidManifest.xml](app/src/main/AndroidManifest.xml) 中注册。
+## 维护说明
+
 - **查找布局**时，除 [res](app/src/main/res) 外，也要查看 [res-others](app/src/main/res-others) 下的 `tabhost`、`rx`、`contacts` 和 `slidetab`。这些目录都由应用模块的 `sourceSets` 加载。
-- 应用使用系统**启动主题**，启动后直接进入首页。Android 12 及以上使用 [Kepler 矢量标志](app/src/main/res/drawable-v21/kepler_mark.xml)，旧系统使用等比居中的位图。[页面基类](app/src/main/java/com/voctex/base) 提供了基于 FragmentationX 的 Activity 和 Fragment 侧滑返回实现。
-- **依赖解析**无需 Jetifier。[settings.gradle](settings.gradle) 将阿里云 JCenter 镜像限定在 `me.yokeyword` 和 `pub.devrel` 两个依赖组，用于解析 FragmentationX 和 EasyPermissions。
+- 从桌面首次打开首页时，系统启动画面由首页延续约 0.8 秒。返回前台或恢复页面状态时跳过这段展示。Android 12 及以上的系统启动画面和 Android 8 及以上的自适应图标共用 [Kepler 矢量标志](app/src/main/res/drawable-v21/kepler_mark.xml)，旧版桌面图标使用 [Kepler 位图](Pics/kepler-logo.png)。
+- [示例页面基类](app/src/main/java/com/voctex/core/ui/DemoActivity.java) 使用 AppCompat 和 `OnBackPressedDispatcher` 处理返回操作。联系人示例使用 Activity Result API 申请权限。
+- [依赖配置](settings.gradle) 使用 Google Maven 与 Maven Central，Gradle 插件另使用 Gradle Plugin Portal。
 
 <details>
 <summary>重建本地轮播库 VtBanner</summary>
