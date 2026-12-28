@@ -3,9 +3,12 @@
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
+    <include layout="@layout/include_toolbar" />
+
+    <Button
         android:id="@+id/rx_main_click"
-        android:text="hehe"
+        android:text="@string/feature_rx_run"
+        android:layout_margin="16dp"
         android:gravity="center"
         android:textSize="18sp"
         android:padding="10dp"

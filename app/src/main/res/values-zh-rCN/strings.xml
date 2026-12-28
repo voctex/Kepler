@@ -11,8 +11,15 @@
     <string name="permission_cancel">取消</string>
     <string name="drawer_open">打开</string>
     <string name="drawer_close">关闭</string>
+    <string name="recommendations_empty">暂无推荐内容</string>
     <string name="main_tab0">推荐</string>
     <string name="main_tab1">分类</string>
-    <string name="main_tab2">搜索</string>
+    <string name="main_tab2">日历</string>
+    <string name="calendar_today">今天</string>
+    <string name="calendar_previous">上一周</string>
+    <string name="calendar_next">下一周</string>
+    <string name="calendar_notes">当天修改的备忘录 · %1$d</string>
+    <string name="calendar_empty">这一天没有修改过的备忘录</string>
+    <string name="calendar_marked">%1$s，有备忘录</string>
     <string name="main_tab3">个人</string>
 </resources>

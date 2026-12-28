@@ -4,6 +4,12 @@
 
     </style>
 
+    <style name="HomeTabLabel" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+        <item name="android:textSize">12sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+    </style>
+
     <!--白天模式-->
     <style name="AppBaseTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <!--主题色-->
@@ -26,6 +32,7 @@
         <item name="android:windowIsTranslucent">true</item>
         <!--窗体覆盖物-->
         <item name="android:windowContentOverlay">@null</item>
+        <item name="textAllCaps">false</item>
     </style>
 
     <!--项目唯一主界面样式，窗体不透明-->

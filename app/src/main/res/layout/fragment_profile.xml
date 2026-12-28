@@ -1,0 +1,83 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:clipToPadding="false" android:padding="16dp" android:scrollbars="none">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/profile_header" android:padding="16dp"
+            android:orientation="vertical">
+            <LinearLayout android:id="@+id/profile_edit"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:focusable="true" android:gravity="center_vertical">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="76dp" android:layout_height="64dp"
+                    android:importantForAccessibility="no" app:srcCompat="@drawable/home_planet" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_weight="1" android:padding="10dp">
+                    <TextView android:id="@+id/profile_name"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textStyle="bold" android:textSize="21sp" android:textColor="#FFFFFF" />
+                    <TextView android:id="@+id/profile_bio" android:layout_marginTop="5dp"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textSize="13sp" android:textColor="#C6E0EB" />
+                </LinearLayout>
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="24dp" android:layout_height="24dp"
+                    android:contentDescription="@string/profile_edit"
+                    app:srcCompat="@drawable/profile_edit" app:tint="#77F5E7" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginTop="16dp" android:background="#30FFFFFF" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:baselineAligned="false">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:id="@+id/profile_count"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textColor="#77F5E7" android:textSize="21sp"
+                        android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:gravity="center" android:text="@string/profile_count"
+                        android:textColor="#C6E0EB" android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:id="@+id/profile_today"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textColor="#77F5E7" android:textSize="21sp"
+                        android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:gravity="center" android:text="@string/profile_today"
+                        android:textColor="#C6E0EB" android:textSize="12sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:id="@+id/profile_characters"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textColor="#77F5E7" android:textSize="21sp"
+                        android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:gravity="center" android:text="@string/profile_characters"
+                        android:textColor="#C6E0EB" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <Button android:id="@+id/profile_retry" android:visibility="gone"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/profile_retry" android:textColor="#FFFFFF"
+                android:background="?attr/selectableItemBackground" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="vertical"
+            android:background="@drawable/notes_card">
+            <include android:id="@+id/profile_notes" layout="@layout/item_profile_action" />
+            <include android:id="@+id/profile_calendar" layout="@layout/item_profile_action" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="vertical"
+            android:background="@drawable/notes_card">
+            <include android:id="@+id/profile_theme" layout="@layout/item_profile_action" />
+            <include android:id="@+id/profile_about" layout="@layout/item_profile_action" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

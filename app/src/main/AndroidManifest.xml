@@ -5,6 +5,9 @@
     <uses-feature
         android:name="android.hardware.nfc"
         android:required="true"/>
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
 
     <uses-permission android:name="android.permission.NFC"/>
     <uses-permission android:name="android.permission.READ_CALL_LOG"/>
@@ -27,7 +30,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
 
     <application
-        android:name=".VtApplication"
+        android:name=".app.KeplerApplication"
         android:enableOnBackInvokedCallback="false"
         android:allowBackup="true"
         android:icon="@mipmap/ic_app"
@@ -51,13 +54,33 @@
             android:value="${test_key2}"/>
 
         <activity
-            android:name=".MainActivity"
+            android:name=".feature.currency.CurrencyActivity"
+            android:label="@string/currency_title"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:theme="@style/AppBaseTheme.Main" />
+
+        <activity
+            android:name=".feature.examples.menu.MoreFeaturesActivity"
+            android:label="@string/more_features"
+            android:exported="false"
+            android:theme="@style/AppBaseTheme.Main" />
+
+        <activity
+            android:name=".feature.notes.NotesActivity"
+            android:label="@string/notes"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AppBaseTheme.Main" />
+
+        <activity
+            android:name=".feature.home.MainActivity"
             android:theme="@style/KeplerLaunch" />
 
         <!-- Preserve existing launcher shortcuts while opening the home screen directly. -->
         <activity-alias
             android:name=".activity.StartActivity"
-            android:targetActivity=".MainActivity"
+            android:targetActivity=".feature.home.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -66,10 +89,10 @@
             </intent-filter>
         </activity-alias>
         <activity
-            android:name=".activity.SlideTabUIA"
+            android:name=".feature.examples.tabs.SlidingTabsActivity"
             />
         <activity
-            android:name=".activity.NFCActivity"
+            android:name=".feature.examples.nfc.NfcReaderActivity"
             android:exported="true"
             android:permission="android.permission.DISPATCH_NFC_MESSAGE"
             android:launchMode="singleInstance"
@@ -85,30 +108,30 @@
                 android:resource="@xml/nfc_tech_filter"/>
         </activity>
         <activity
-            android:name=".activity.DataActivity"
+            android:name=".feature.examples.animation.LoadingDemoActivity"
             />
         <activity
-            android:name=".activity.AnimationActivity"
+            android:name=".feature.examples.animation.RotationDemoActivity"
             />
         <activity
-            android:name=".activity.SpannerActivity"
+            android:name=".feature.examples.spinner.SpinnerDemoActivity"
             />
         <!-- Rx -->
         <activity
-            android:name=".rx.uia.RxJavaActivity"
+            android:name=".feature.examples.rx.RxJavaActivity"
             />
 
         <!-- Contact -->
         <activity
-            android:name=".contacts.ContactActivity"
+            android:name=".feature.examples.contacts.ContactsDemoActivity"
             />
         <activity
-            android:name=".ui.tablayout.view.TabLayoutUIA"
+            android:name=".feature.examples.gallery.view.LayoutGalleryActivity"
             />
         <activity
-            android:name=".ui.tablayout.view.CollapsingToolbarUIA"
+            android:name=".feature.examples.gallery.view.CollapsingToolbarActivity"
             />
-        <activity android:name=".lifecycle.LifeActivity">
+        <activity android:name=".feature.examples.lifecycle.LifecycleDemoActivity">
         </activity>
     </application>
 

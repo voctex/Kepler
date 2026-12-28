@@ -1,0 +1,12 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/holder_first_title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:minHeight="56dp"
+    android:padding="16dp"
+    android:gravity="center_vertical"
+    android:focusable="true"
+    android:background="@drawable/notes_card"
+    android:textColor="@color/notes_ink"
+    android:textSize="16sp" />

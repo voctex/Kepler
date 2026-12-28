@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/notes_card" android:padding="18dp" android:orientation="vertical">
+    <TextView android:id="@+id/note_name"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:maxLines="1" android:ellipsize="end" android:textStyle="bold"
+        android:textColor="@color/notes_ink" android:textSize="18sp" />
+    <TextView android:id="@+id/note_preview"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:maxLines="2" android:ellipsize="end"
+        android:textColor="@color/home_muted" android:textSize="15sp" />
+    <TextView android:id="@+id/note_time"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:textColor="@color/home_active" android:textSize="12sp" />
+</LinearLayout>

@@ -1,0 +1,29 @@
+<resources>
+    <string name="category_heading">功能分类</string>
+    <string name="category_count">%1$d 项</string>
+    <string name="category_all">全部</string>
+    <string name="category_saved">收藏</string>
+    <string name="category_daily">日常</string>
+    <string name="category_ui">界面</string>
+    <string name="category_motion">动效</string>
+    <string name="category_add">收藏%1$s</string>
+    <string name="category_remove">取消收藏%1$s</string>
+    <string name="category_empty">还没有收藏</string>
+    <string name="category_hint">点击卡片右上角的星标，把常用功能放在这里。</string>
+    <string name="category_browse">浏览全部</string>
+    <string name="category_notes_hint">随手记录灵感</string>
+    <string name="category_calendar_hint">按日期回看记录</string>
+    <string name="category_currency_hint">换算常用货币</string>
+    <string name="category_tabs">滑动标签</string>
+    <string name="category_tabs_hint">滑动切换页面</string>
+    <string name="category_toolbar">列表布局</string>
+    <string name="category_toolbar_hint">列表、网格与瀑布流</string>
+    <string name="category_collapse">折叠工具栏</string>
+    <string name="category_collapse_hint">滚动收起页头</string>
+    <string name="category_contacts_hint">查看模拟通讯录</string>
+    <string name="category_loading">加载动画</string>
+    <string name="category_loading_hint">加载与空状态切换</string>
+    <string name="category_rotation_hint">查看图片旋转效果</string>
+    <string name="category_wave">水波与圆弧</string>
+    <string name="category_wave_hint">预览扩散与圆环动效</string>
+</resources>

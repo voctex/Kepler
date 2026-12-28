@@ -63,7 +63,7 @@
 }
 
 ###############与js交互的混淆#########################################
--keepclassmembers class com.voctex.contacts.js.JavaScriptObject {
+-keepclassmembers class com.voctex.feature.examples.contacts.js.JavaScriptObject {
   public *;
 }
 -keepattributes *Annotation*

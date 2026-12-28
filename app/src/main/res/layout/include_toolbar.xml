@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <com.voctex.view.TitleBarLayout
+    <com.voctex.core.widget.KeplerToolbar
         android:id="@+id/include_toolbar"
         android:layout_width="match_parent"
         android:background="?attr/colorPrimary"
@@ -17,6 +17,6 @@
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
         app:theme="@style/AppBaseTheme.Toolbar">
 
-    </com.voctex.view.TitleBarLayout>
+    </com.voctex.core.widget.KeplerToolbar>
 
 </com.google.android.material.appbar.AppBarLayout>

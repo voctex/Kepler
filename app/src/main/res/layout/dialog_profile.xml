@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="20dp">
+    <EditText android:id="@+id/profile_input_name"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:hint="@string/profile_name"
+        android:inputType="textPersonName" android:maxLength="24" android:imeOptions="actionNext" />
+    <EditText android:id="@+id/profile_input_bio"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="48dp" android:hint="@string/profile_bio"
+        android:inputType="textCapSentences|textMultiLine" android:maxLines="3" android:maxLength="80" />
+</LinearLayout>

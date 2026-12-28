@@ -1,0 +1,69 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true"
+    android:background="@color/colorPrimary">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/notes_back" android:layout_width="52dp" android:layout_height="52dp"
+            android:background="?attr/selectableItemBackground" android:rotation="180"
+            android:contentDescription="@string/notes_back"
+            app:srcCompat="@drawable/notes_arrow" app:tint="@android:color/white" />
+        <TextView android:id="@+id/notes_heading"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/notes" android:textSize="20sp"
+            android:textColor="@android:color/white" android:textStyle="bold" />
+        <Button android:id="@+id/notes_action"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/notes_add"
+            android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
+            android:background="?attr/selectableItemBackground" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/home_canvas">
+        <ListView android:id="@+id/notes_list"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:padding="16dp"
+            android:divider="@android:color/transparent" android:dividerHeight="12dp" />
+        <LinearLayout android:id="@+id/notes_empty"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:orientation="vertical" android:visibility="gone">
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="80dp" android:layout_height="80dp"
+                android:importantForAccessibility="no" app:srcCompat="@drawable/notes_book" />
+            <TextView android:id="@+id/notes_message"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:text="@string/notes_empty"
+                android:textSize="18sp" android:textColor="@color/notes_ink" />
+            <Button android:id="@+id/notes_start"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:padding="14dp"
+                android:background="@drawable/notes_card" android:textColor="@color/home_active"
+                android:text="@string/notes_start" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/notes_editor"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@color/home_surface" android:orientation="vertical"
+            android:padding="20dp" android:visibility="gone">
+            <EditText android:id="@+id/notes_title"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@null" android:minHeight="48dp" android:maxLength="120"
+                android:inputType="textCapSentences" android:imeOptions="actionNext"
+                android:hint="@string/notes_title" android:textSize="23sp" android:textStyle="bold"
+                android:textColor="@color/notes_ink" android:textColorHint="@color/home_muted" />
+            <EditText android:id="@+id/notes_body"
+                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:gravity="top|start" android:background="@null" android:paddingTop="12dp"
+                android:inputType="textMultiLine|textCapSentences" android:maxLength="50000"
+                android:hint="@string/notes_body" android:textSize="17sp" android:lineSpacingExtra="5dp"
+                android:textColor="@color/notes_ink" android:textColorHint="@color/home_muted" />
+            <Button android:id="@+id/notes_delete"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="end" android:text="@string/notes_delete"
+                android:background="?attr/selectableItemBackground" android:textColor="@color/notes_danger" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

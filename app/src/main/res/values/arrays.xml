@@ -18,13 +18,14 @@
 
 
     <string-array name="first_recycler_list">
-        <item>切换主题</item>
-        <item>SlideTabView的展示</item>
-        <item>LoadingView的展示</item>
-        <item>进入Toolbar界面</item>
-        <item>进入CollapsingToolbar界面</item>
-        <item>进入联系人界面</item>
-        <item>进入动画界面</item>
+        <item>@string/feature_theme</item>
+        <item>@string/feature_slide_tabs</item>
+        <item>@string/feature_loading</item>
+        <item>@string/feature_toolbar</item>
+        <item>@string/feature_collapsing_toolbar</item>
+        <item>@string/feature_contacts</item>
+        <item>@string/feature_animation</item>
+        <item>RxJava</item>
     </string-array>
 
 </resources>

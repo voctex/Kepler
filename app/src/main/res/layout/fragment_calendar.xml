@@ -1,0 +1,45 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingLeft="12dp" android:paddingRight="12dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:layout_marginTop="8dp">
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/calendar_previous"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/calendar_previous"
+            android:rotation="180" app:srcCompat="@drawable/notes_arrow" app:tint="@color/home_muted" />
+        <Button android:id="@+id/calendar_date"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="?attr/selectableItemBackground" android:minHeight="48dp"
+            android:textSize="17sp" android:textStyle="bold" android:textColor="@color/notes_ink" />
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/calendar_next"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackground"
+            android:contentDescription="@string/calendar_next"
+            android:rotation="0" app:srcCompat="@drawable/notes_arrow" app:tint="@color/home_muted" />
+        <Button android:id="@+id/calendar_today"
+            android:layout_width="wrap_content" android:layout_height="48dp" android:minWidth="64dp"
+            android:background="?attr/selectableItemBackground"
+            android:text="@string/calendar_today" android:textColor="@color/home_active" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/calendar_week"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/notes_card" android:padding="4dp" />
+
+    <TextView android:id="@+id/calendar_count"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="12dp" android:textColor="@color/home_muted" android:textSize="14sp" />
+
+    <ListView android:id="@+id/calendar_list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:divider="@android:color/transparent" android:dividerHeight="10dp" />
+    <TextView android:id="@+id/calendar_empty"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:text="@string/calendar_empty"
+        android:textColor="@color/home_muted" android:visibility="gone" />
+</LinearLayout>

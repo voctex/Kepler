@@ -1,0 +1,19 @@
+<resources>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_name">Nickname</string>
+    <string name="profile_bio">Bio</string>
+    <string name="profile_guest">Kepler explorer</string>
+    <string name="profile_default_bio">A little space for everyday ideas.</string>
+    <string name="profile_count">Notes</string>
+    <string name="profile_today">Updated today</string>
+    <string name="profile_characters">Characters</string>
+    <string name="profile_notes">My notes</string>
+    <string name="profile_calendar">Note calendar</string>
+    <string name="profile_theme">Appearance</string>
+    <string name="profile_system">System default</string>
+    <string name="profile_light">Light</string>
+    <string name="profile_dark">Dark</string>
+    <string name="profile_about">About Kepler</string>
+    <string name="profile_info">Your profile and notes are stored locally. No account is required.\n\nThe calendar groups notes by their last update. Character totals include spaces and line breaks, but exclude titles.</string>
+    <string name="profile_retry">Could not load stats. Tap to retry</string>
+</resources>

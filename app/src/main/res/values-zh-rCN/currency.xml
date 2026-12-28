@@ -1,0 +1,13 @@
+<resources>
+    <string name="currency_title">汇率转换</string>
+    <string name="currency_hint">换算人民币、美元等常用货币</string>
+    <string name="currency_from">原币种</string>
+    <string name="currency_to">目标币种</string>
+    <string name="currency_amount">金额</string>
+    <string name="currency_swap">互换币种</string>
+    <string name="currency_refresh">刷新</string>
+    <string name="currency_loading">正在更新汇率…</string>
+    <string name="currency_error">无法获取汇率，请检查网络后点击刷新。</string>
+    <string name="currency_cached">更新失败，正在使用上次保存的汇率。</string>
+    <string name="currency_source">欧洲央行参考汇率 · %1$s</string>
+</resources>

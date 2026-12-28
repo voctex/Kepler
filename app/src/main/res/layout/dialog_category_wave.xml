@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="12dp"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <com.voctex.core.widget.CircleWaveView
+        android:id="@+id/view5"
+        android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="100dp" />
+
+    <com.voctex.core.widget.ExpandingRingView
+        android:id="@+id/view6"
+        android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="150dp"
+        android:layout_marginStart="16dp" />
+</LinearLayout>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="more_features">更多功能</string>
+    <string name="more_features_hint">切换主题，体验滑动标签、动画等经典示例</string>
+    <string name="feature_theme">切换主题</string>
+    <string name="feature_slide_tabs">滑动标签 · SlideTabView</string>
+    <string name="feature_loading">加载动画 · LoadingView</string>
+    <string name="feature_toolbar">工具栏与分页 · Toolbar</string>
+    <string name="feature_collapsing_toolbar">折叠工具栏 · CollapsingToolbar</string>
+    <string name="feature_contacts">联系人</string>
+    <string name="feature_animation">旋转动画</string>
+    <string name="feature_slide_number">第 %1$d 张，共 %2$d 张</string>
+    <string name="feature_no_data">暂无数据</string>
+    <string name="feature_rx_run">运行 RxJava 示例</string>
+    <string name="permission_granted_contacts">已获得联系人权限</string>
+</resources>

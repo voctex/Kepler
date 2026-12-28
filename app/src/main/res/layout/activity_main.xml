@@ -8,6 +8,7 @@
     <!--内容区-->
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/main_content_all"
+        android:background="@color/home_canvas"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -23,22 +24,27 @@
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
 
-            <FrameLayout
-                android:id="@+id/main_content"
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/viewPager"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_weight="1">
+                android:layout_weight="1" />
 
-            </FrameLayout>
-
-            <View style="@style/line_horizontal" />
-
-            <view
-                android:id="@+id/main_tabhost"
-                class="androidx.fragment.app.FragmentTabHost"
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabLayout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="bottom" />
+                android:layout_height="76dp"
+                android:background="@color/home_surface"
+                app:tabBackground="@drawable/home_tab_background"
+                app:tabGravity="fill"
+                app:tabIconTint="@color/home_tab_tint"
+                app:tabIndicatorHeight="0dp"
+                app:tabMinWidth="0dp"
+                app:tabMode="fixed"
+                app:tabPadding="0dp"
+                app:tabRippleColor="#305CE6E1"
+                app:tabTextAppearance="@style/HomeTabLabel"
+                app:tabTextColor="@color/home_tab_tint" />
         </LinearLayout>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 

@@ -1,0 +1,15 @@
+<resources>
+    <string name="more_features">More features</string>
+    <string name="more_features_hint">Switch themes and explore classic demos</string>
+    <string name="feature_theme">Switch theme</string>
+    <string name="feature_slide_tabs">Sliding tabs</string>
+    <string name="feature_loading">Loading indicator</string>
+    <string name="feature_toolbar">Toolbar and tabs</string>
+    <string name="feature_collapsing_toolbar">Collapsing toolbar</string>
+    <string name="feature_contacts">Contacts</string>
+    <string name="feature_animation">Rotation animation</string>
+    <string name="feature_slide_number">Image %1$d of %2$d</string>
+    <string name="feature_no_data">No data</string>
+    <string name="feature_rx_run">Run RxJava example</string>
+    <string name="permission_granted_contacts">Contacts permission granted</string>
+</resources>

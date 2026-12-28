@@ -1,0 +1,77 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true"
+    android:background="@color/colorPrimary">
+
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:id="@+id/currency_toolbar"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:navigationIcon="?attr/homeAsUpIndicator" app:navigationContentDescription="@string/notes_back"
+        app:title="@string/currency_title" app:titleTextColor="@android:color/white">
+        <Button android:id="@+id/currency_refresh" android:layout_gravity="end"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/currency_refresh"
+            android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
+            android:background="?attr/selectableItemBackground" />
+    </androidx.appcompat.widget.Toolbar>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/home_canvas" android:clipToPadding="false" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/notes_card" android:padding="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/currency_from" android:textColor="@color/home_muted" />
+                <Button android:id="@+id/currency_from"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="48dp" android:gravity="start|center_vertical"
+                    android:background="?attr/selectableItemBackground" android:textAllCaps="false"
+                    android:textColor="@color/notes_ink" android:textSize="18sp" android:textStyle="bold"
+                    app:drawableRightCompat="@drawable/notes_arrow" app:drawableTint="@color/home_muted" />
+                <EditText android:id="@+id/currency_amount"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" android:maxLength="16" android:imeOptions="actionDone"
+                    android:hint="@string/currency_amount" android:selectAllOnFocus="true"
+                    android:minHeight="56dp" android:textSize="30sp" android:textStyle="bold"
+                    android:textColor="@color/notes_ink" android:textColorHint="@color/home_muted" />
+            </LinearLayout>
+
+            <Button android:id="@+id/currency_swap"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:padding="12dp" android:text="@string/currency_swap"
+                android:textColor="@color/home_active" android:textStyle="bold"
+                android:background="?attr/selectableItemBackground" android:drawablePadding="8dp"
+                app:drawableLeftCompat="@drawable/currency_swap" app:drawableTint="@color/home_active" />
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/notes_card" android:padding="20dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/currency_to" android:textColor="@color/home_muted" />
+                <Button android:id="@+id/currency_to"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="48dp" android:gravity="start|center_vertical"
+                    android:background="?attr/selectableItemBackground" android:textAllCaps="false"
+                    android:textColor="@color/notes_ink" android:textSize="18sp" android:textStyle="bold"
+                    app:drawableRightCompat="@drawable/notes_arrow" app:drawableTint="@color/home_muted" />
+                <TextView android:id="@+id/currency_result"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="56dp" android:gravity="center_vertical" android:textIsSelectable="true"
+                    android:textSize="30sp" android:textStyle="bold" android:textColor="@color/home_active" />
+                <TextView android:id="@+id/currency_rate"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="15sp" android:textColor="@color/home_muted" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/currency_source" android:layout_marginTop="20dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/home_muted" android:gravity="center" />
+            <TextView android:id="@+id/currency_status" android:layout_marginTop="6dp"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="@color/home_muted" android:gravity="center" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

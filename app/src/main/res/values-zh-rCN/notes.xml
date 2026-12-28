@@ -1,0 +1,21 @@
+<resources>
+    <string name="notes">备忘录</string>
+    <string name="notes_hint">随手记下灵感和日常</string>
+    <string name="notes_add">新建</string>
+    <string name="notes_create">新建备忘录</string>
+    <string name="notes_edit">编辑备忘录</string>
+    <string name="notes_empty">还没有备忘录</string>
+    <string name="notes_start">写下第一条备忘录</string>
+    <string name="notes_title">标题</string>
+    <string name="notes_body">写点什么…</string>
+    <string name="notes_save">保存</string>
+    <string name="notes_delete">删除</string>
+    <string name="notes_confirm">删除这条备忘录？删除后无法恢复。</string>
+    <string name="notes_discard">放弃未保存的修改？</string>
+    <string name="notes_leave">放弃修改</string>
+    <string name="notes_required">请填写标题或正文</string>
+    <string name="notes_error">备忘录读写失败，请重试</string>
+    <string name="notes_retry">重试</string>
+    <string name="notes_untitled">无标题</string>
+    <string name="notes_back">返回</string>
+</resources>

@@ -20,9 +20,16 @@
     <!--navigation-->
     <string name="drawer_open">Open</string>
     <string name="drawer_close">Close</string>
-    <string name="main_tab0">Recommend</string>
-    <string name="main_tab1">Classify</string>
-    <string name="main_tab2">Search</string>
+    <string name="recommendations_empty">No recommendations yet</string>
+    <string name="main_tab0">For you</string>
+    <string name="main_tab1">Browse</string>
+    <string name="main_tab2">Calendar</string>
+    <string name="calendar_today">Today</string>
+    <string name="calendar_previous">Previous week</string>
+    <string name="calendar_next">Next week</string>
+    <string name="calendar_notes">Notes updated this day · %1$d</string>
+    <string name="calendar_empty">No notes updated on this day</string>
+    <string name="calendar_marked">%1$s, has notes</string>
     <string name="main_tab3">Profile</string>
 
     <!-- TODO: Remove or change this placeholder text -->

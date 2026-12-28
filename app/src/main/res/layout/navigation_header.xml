@@ -9,7 +9,7 @@
     <ImageView
         android:id="@+id/imageView"
         android:scaleType="fitXY"
-        android:contentDescription="jdalj"
+        android:contentDescription="@string/app_name"
         android:layout_width="50dp"
         android:layout_height="50dp"
         app:srcCompat="@mipmap/ic_app" />

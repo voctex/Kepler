@@ -1,4 +1,6 @@
 <resources>
+    <item type="mipmap" name="ic_launcher">@mipmap/ic_app</item>
+    <item type="id" name="launch_logo" />
     <color name="kepler_space">#0B1229</color>
     <style name="KeplerLaunch" parent="AppBaseTheme.Main">
         <item name="android:windowBackground">@drawable/kepler_launch</item>

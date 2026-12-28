@@ -1,0 +1,21 @@
+<resources>
+    <string name="notes">Notes</string>
+    <string name="notes_hint">Capture ideas and everyday details</string>
+    <string name="notes_add">New</string>
+    <string name="notes_create">New note</string>
+    <string name="notes_edit">Edit note</string>
+    <string name="notes_empty">No notes yet</string>
+    <string name="notes_start">Write your first note</string>
+    <string name="notes_title">Title</string>
+    <string name="notes_body">Start writing…</string>
+    <string name="notes_save">Save</string>
+    <string name="notes_delete">Delete</string>
+    <string name="notes_confirm">Delete this note permanently?</string>
+    <string name="notes_discard">Discard changes?</string>
+    <string name="notes_leave">Discard</string>
+    <string name="notes_required">Enter a title or some text</string>
+    <string name="notes_error">Could not access notes. Please try again.</string>
+    <string name="notes_retry">Retry</string>
+    <string name="notes_untitled">Untitled</string>
+    <string name="notes_back">Back</string>
+</resources>

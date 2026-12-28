@@ -1,0 +1,53 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingLeft="11dp" android:paddingRight="11dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingLeft="7dp" android:paddingRight="7dp"
+        android:paddingTop="16dp" android:paddingBottom="10dp" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/category_heading" android:textSize="22sp"
+            android:textStyle="bold" android:textColor="@color/notes_ink" />
+        <TextView android:id="@+id/category_count" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/home_muted" />
+    </LinearLayout>
+    <HorizontalScrollView android:id="@+id/category_scroll" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:fillViewport="true" android:scrollbars="none">
+        <LinearLayout android:id="@+id/category_filters" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/category_all" style="@style/CategoryFilter"
+                android:text="@string/category_all" />
+            <TextView android:id="@+id/category_saved" style="@style/CategoryFilter"
+                android:text="@string/category_saved" />
+            <TextView android:id="@+id/category_daily" style="@style/CategoryFilter"
+                android:text="@string/category_daily" />
+            <TextView android:id="@+id/category_ui" style="@style/CategoryFilter"
+                android:text="@string/category_ui" />
+            <TextView android:id="@+id/category_motion" style="@style/CategoryFilter"
+                android:text="@string/category_motion" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <ScrollView android:id="@+id/category_results" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:paddingTop="8dp"
+        android:paddingBottom="12dp" android:scrollbars="none" android:clipToPadding="false">
+        <LinearLayout android:id="@+id/category_grid" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </ScrollView>
+    <LinearLayout android:id="@+id/category_empty" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"
+        android:gravity="center" android:orientation="vertical" android:padding="12dp">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="48dp"
+            android:layout_height="48dp" android:importantForAccessibility="no"
+            app:srcCompat="@drawable/category_star_on" app:tint="#FFB65C" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/category_empty" android:layout_marginTop="12dp"
+            android:textSize="18sp" android:textColor="@color/notes_ink" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/category_hint" android:gravity="center" android:layout_marginTop="6dp"
+            android:textSize="14sp" android:textColor="@color/home_muted" />
+        <Button android:id="@+id/category_browse" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="@string/category_browse" android:background="@drawable/notes_card"
+            android:padding="14dp" android:textColor="@color/home_active" />
+    </LinearLayout>
+</LinearLayout>

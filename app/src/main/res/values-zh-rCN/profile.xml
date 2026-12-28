@@ -1,0 +1,19 @@
+<resources>
+    <string name="profile_edit">编辑资料</string>
+    <string name="profile_name">昵称</string>
+    <string name="profile_bio">个性签名</string>
+    <string name="profile_guest">星际旅人</string>
+    <string name="profile_default_bio">记录日常，收藏灵感。</string>
+    <string name="profile_count">备忘录</string>
+    <string name="profile_today">今日更新</string>
+    <string name="profile_characters">正文字数</string>
+    <string name="profile_notes">我的备忘录</string>
+    <string name="profile_calendar">记录日历</string>
+    <string name="profile_theme">外观主题</string>
+    <string name="profile_system">跟随系统</string>
+    <string name="profile_light">浅色</string>
+    <string name="profile_dark">深色</string>
+    <string name="profile_about">关于 Kepler</string>
+    <string name="profile_info">个人资料和备忘录保存在本机，无需注册账号。\n\n日历按最后修改日期归类。正文字数包含空格和换行，不含标题。</string>
+    <string name="profile_retry">统计加载失败，点击重试</string>
+</resources>

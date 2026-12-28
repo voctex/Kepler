@@ -1,0 +1,15 @@
+<resources>
+    <string name="currency_title">Currency converter</string>
+    <string name="currency_hint">Convert amounts between currencies</string>
+    <string name="currency_from">From</string>
+    <string name="currency_to">To</string>
+    <string name="currency_amount">Amount</string>
+    <string name="currency_swap">Swap currencies</string>
+    <string name="currency_refresh">Refresh</string>
+    <string name="currency_loading">Updating rates…</string>
+    <string name="currency_error">Couldn’t load rates. Check your connection and tap Refresh.</string>
+    <string name="currency_cached">Update failed. Using saved rates.</string>
+    <string name="currency_source">ECB reference rates · %1$s</string>
+    <string name="currency_rate" translatable="false">1 %1$s ≈ %2$s %3$s</string>
+    <string name="currency_blank" translatable="false">—</string>
+</resources>

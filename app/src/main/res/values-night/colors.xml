@@ -2,11 +2,11 @@
 <resources>
 
     <!--theme-->
-    <color name="colorPrimary">#2b2b2b</color>
+    <color name="colorPrimary">#101D36</color>
     <!--就是比colorPrimary稍微深一些，主要用在状态栏-->
-    <color name="colorPrimaryDark">#030303</color>
+    <color name="colorPrimaryDark">#0B1229</color>
     <!--辅助色（或强调色）-->
-    <color name="colorAccent">#9c27b0</color>
+    <color name="colorAccent">#5CE6E1</color>
     <color name="colorControlNormal">#999999</color>
     <!--主要的文字颜色，一般TextView的文字都是这个颜色-->
     <color name="colorPrimaryTextBlack">#666666</color>
@@ -188,4 +188,11 @@
     <color name="black">#000000</color> <!-- 黑色 -->
 
 
+    <color name="home_canvas">#0B1229</color>
+    <color name="notes_ink">#F3FAFF</color>
+    <color name="notes_danger">#FF9FA6</color>
+    <color name="home_surface">#13223E</color>
+    <color name="home_muted">#B0C1D9</color>
+    <color name="home_active">#77F5E7</color>
+    <color name="home_selection">#164649</color>
 </resources>
