@@ -1,0 +1,102 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/codes_toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:navigationIcon="?attr/homeAsUpIndicator" app:navigationContentDescription="@string/codes_back"
+        app:title="@string/codes_title" app:titleTextColor="@android:color/white" />
+
+    <ScrollView android:id="@+id/codes_scroll"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/codes_canvas" android:clipToPadding="false"
+        android:scrollbars="none" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/codes_actions" android:gravity="center_vertical">
+                <com.google.android.material.button.MaterialButton android:id="@+id/codes_scan"
+                    style="@style/CodesAction" android:text="@string/codes_scan" app:icon="@drawable/codes_scan" />
+                <View android:layout_width="1dp" android:layout_height="28dp" android:background="#50FFFFFF" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/codes_gallery"
+                    style="@style/CodesAction" android:text="@string/codes_gallery" app:icon="@drawable/codes_gallery" />
+            </LinearLayout>
+
+            <ProgressBar android:id="@+id/codes_busy" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:indeterminate="true" android:visibility="gone" />
+
+            <LinearLayout android:id="@+id/codes_output"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:orientation="vertical" android:visibility="gone"
+                android:background="@drawable/codes_card" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+                    <TextView android:id="@+id/codes_heading" style="@style/CodesHeading"
+                        android:layout_width="0dp" android:layout_weight="1"
+                        android:accessibilityLiveRegion="polite" />
+                    <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/codes_close"
+                        android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/codes_dismiss"
+                        app:srcCompat="@drawable/codes_close" app:tint="@color/codes_muted" />
+                </LinearLayout>
+                <ImageView android:id="@+id/codes_image"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal" android:adjustViewBounds="true"
+                    android:maxHeight="300dp" android:background="@android:color/white"
+                    android:importantForAccessibility="no" />
+                <TextView android:id="@+id/codes_content"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:paddingBottom="8dp" android:textIsSelectable="true"
+                    android:textSize="16sp" android:textColor="@color/codes_ink" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/codes_save"
+                    style="@style/CodesPrimary" android:text="@string/codes_save" />
+                <LinearLayout android:id="@+id/codes_result_actions"
+                    android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/codes_copy"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:minHeight="52dp" android:layout_weight="1" android:text="@string/codes_copy" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/codes_reuse"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:minHeight="52dp" android:layout_weight="1"
+                        android:layout_marginStart="8dp" android:text="@string/codes_reuse" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/codes_editor"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:orientation="vertical"
+                android:background="@drawable/codes_card" android:padding="18dp">
+                <TextView style="@style/CodesHeading" android:text="@string/codes_create" />
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/codes_formats" android:layout_marginTop="12dp"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:singleSelection="true" app:selectionRequired="true" app:checkedButton="@id/codes_qr">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/codes_qr"
+                        style="@style/CodesFormat" app:icon="@drawable/codes_qr" android:text="@string/codes_qr" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/codes_barcode"
+                        style="@style/CodesFormat" app:icon="@drawable/codes_barcode" android:text="@string/codes_barcode" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/codes_input_layout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:helperText="@string/codes_qr_help" app:helperTextTextColor="@color/codes_muted"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:hint="@string/codes_input" android:layout_marginTop="12dp">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/codes_input"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="textMultiLine|textNoSuggestions" android:gravity="top|start"
+                        android:maxLength="8192" android:minLines="3" android:maxLines="6"
+                        android:textColor="@color/codes_ink" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/codes_generate"
+                    style="@style/CodesPrimary" android:layout_marginTop="12dp"
+                    android:text="@string/codes_generate" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

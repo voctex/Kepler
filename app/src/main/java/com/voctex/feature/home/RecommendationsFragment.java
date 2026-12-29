@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import com.voctex.R;
+import com.voctex.codetools.CodeToolsActivity;
 import com.voctex.databinding.FragmentRecommendationsBinding;
 import com.voctex.databinding.ItemRecommendationBinding;
 import com.voctex.feature.currency.CurrencyActivity;
@@ -21,7 +22,7 @@ public final class RecommendationsFragment extends Fragment {
         super(R.layout.fragment_recommendations);
     }
 
-    /** 按当前视图生命周期绑定入口，不跨页面重建保留视图引用。 */
+    /** 为当前推荐页绑定本地功能和独立扫码模块的入口。 */
     @Override
     public void onViewCreated(@NonNull View view, Bundle state) {
         var binding = FragmentRecommendationsBinding.bind(view);
@@ -29,6 +30,9 @@ public final class RecommendationsFragment extends Fragment {
                 R.string.notes, R.string.notes_hint, NotesActivity.class);
         bindEntry(binding.currencyEntry, R.drawable.currency_exchange,
                 R.string.currency_title, R.string.currency_hint, CurrencyActivity.class);
+        bindEntry(binding.codesEntry, com.voctex.codetools.R.drawable.codes_entry_icon,
+                com.voctex.codetools.R.string.codes_title, com.voctex.codetools.R.string.codes_hint,
+                CodeToolsActivity.class);
         bindEntry(binding.moreFeaturesEntry, R.drawable.more_features,
                 R.string.more_features, R.string.more_features_hint, MoreFeaturesActivity.class);
     }

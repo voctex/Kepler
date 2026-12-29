@@ -7,6 +7,9 @@
         <include android:id="@+id/currency_entry" layout="@layout/item_recommendation"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" />
+        <include android:id="@+id/codes_entry" layout="@layout/item_recommendation"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
         <include android:id="@+id/more_features_entry" layout="@layout/item_recommendation"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="12dp" />

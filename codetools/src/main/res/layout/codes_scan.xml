@@ -1,0 +1,41 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/codes_toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:navigationIcon="?attr/homeAsUpIndicator" app:navigationContentDescription="@string/codes_back"
+        app:title="@string/codes_scan" app:titleTextColor="@android:color/white" />
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@android:color/black">
+        <androidx.camera.view.PreviewView android:id="@+id/codes_camera"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:contentDescription="@string/codes_focus"
+            app:implementationMode="performance" />
+        <View android:id="@+id/codes_frame"
+            android:layout_width="match_parent" android:layout_height="220dp"
+            android:layout_gravity="center" android:layout_margin="32dp"
+            android:background="@drawable/codes_frame" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#990B1229" android:gravity="center" android:padding="16dp"
+            android:text="@string/codes_scan_help" android:textColor="@android:color/white"
+            android:textSize="16sp" />
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="20dp"
+            android:gravity="center_vertical">
+            <com.google.android.material.button.MaterialButton android:id="@+id/codes_zoom"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp" android:visibility="gone"
+                android:minHeight="56dp" app:cornerRadius="24dp"
+                android:text="@string/codes_zoom_in" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/codes_torch"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minHeight="56dp" android:visibility="gone" app:cornerRadius="24dp"
+                android:text="@string/codes_torch_on" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

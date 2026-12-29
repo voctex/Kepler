@@ -1,0 +1,51 @@
+<resources>
+    <style name="CodesTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/codes_accent</item>
+        <item name="colorPrimaryVariant">#142644</item>
+        <item name="colorOnPrimary">@color/codes_on_accent</item>
+        <item name="colorSecondary">@color/codes_accent</item>
+        <item name="colorSurface">@color/codes_surface</item>
+        <item name="android:windowBackground">#142644</item>
+        <item name="android:statusBarColor">#142644</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/codes_ink</item>
+        <item name="textAllCaps">false</item>
+    </style>
+    <style name="CodesAction" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">72dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="iconTint">#77F5E7</item>
+        <item name="iconSize">26dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="rippleColor">#4077F5E7</item>
+    </style>
+    <style name="CodesFormat" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="backgroundTint">@color/codes_mode_fill</item>
+        <item name="strokeColor">@color/codes_muted</item>
+        <item name="android:textColor">@color/codes_accent</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+    <style name="CodesPrimary" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+    <style name="CodesHeading">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/codes_ink</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

@@ -38,7 +38,7 @@ public class LaunchTest {
         }
     }
 
-    /** Verifies the four icons and recommendation destinations in Chinese night mode. */
+    /** Verifies the tabs and recommendation destinations, including the code tools library. */
     @Test
     @Config(qualifiers = "zh-rCN-night")
     public void homeOpensInChineseNightMode() {
@@ -62,6 +62,12 @@ public class LaunchTest {
             var intent = shadowOf(controller.get()).getNextStartedActivity();
             assertEquals(com.voctex.feature.currency.CurrencyActivity.class.getName(),
                     intent.resolveActivityInfo(controller.get().getPackageManager(), 0).name);
+            var codes = controller.get().findViewById(R.id.codes_entry);
+            assertEquals("扫码与生成", codes.<android.widget.TextView>findViewById(R.id.entry_title).getText());
+            codes.performClick();
+            var tools = shadowOf(controller.get()).getNextStartedActivity();
+            assertEquals(com.voctex.codetools.CodeToolsActivity.class.getName(),
+                    tools.resolveActivityInfo(controller.get().getPackageManager(), 0).name);
             var more = controller.get().findViewById(R.id.more_features_entry);
             android.widget.TextView moreTitle = more.findViewById(R.id.entry_title);
             assertEquals("更多功能", moreTitle.getText());
@@ -72,10 +78,11 @@ public class LaunchTest {
         }
     }
 
-    /** Checks that all recommendation cards are available without loading the old banner and menu. */
+    /** Checks that all four recommendation cards survive a return to the home page. */
     private static void assertRecommendations(MainActivity activity) {
         assertNotNull(activity.findViewById(R.id.notes_entry));
         assertNotNull(activity.findViewById(R.id.currency_entry));
+        assertNotNull(activity.findViewById(R.id.codes_entry));
         assertNotNull(activity.findViewById(R.id.more_features_entry));
         assertNull(activity.findViewById(R.id.first_banner));
         assertNull(activity.findViewById(R.id.first_recyclerview));

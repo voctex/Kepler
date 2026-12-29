@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
 import com.voctex.R;
+import com.voctex.banner.BannerLayout;
 import com.voctex.core.util.Preferences;
 import com.voctex.feature.examples.animation.LoadingDemoActivity;
 import com.voctex.feature.examples.animation.RotationDemoActivity;
@@ -23,6 +24,9 @@ import com.voctex.feature.examples.gallery.view.LayoutGalleryActivity;
 import com.voctex.feature.examples.rx.RxJavaActivity;
 import com.voctex.feature.examples.tabs.SlidingTabsActivity;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.Test;
@@ -34,16 +38,27 @@ import org.robolectric.annotation.Config;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = {35, 37})
 public class MoreFeaturesTest {
-    /** Checks banner playback, menu restoration and every destination in the original order. */
+    /** Verifies visible, paused and resumed playback through the public Banner 2.0 callback. */
     @Test
     public void moreFeaturesRestoresBannerAndRoutes() {
         try (var controller = Robolectric.buildActivity(MoreFeaturesActivity.class).setup()) {
             var main = shadowOf(Looper.getMainLooper());
             main.idle();
-            ViewPager pager = controller.get().findViewById(com.voctex.banner.R.id.vt_banner_id);
-            int start = pager.getCurrentItem();
+            BannerLayout banner = controller.get().findViewById(R.id.first_banner);
+            List<Integer> selections = new ArrayList<>();
+            banner.setSlidingPageListener(selections::add);
+            banner.getRootView().dispatchWindowVisibilityChanged(View.VISIBLE);
+            assertTrue(banner.isShown());
+            main.idleFor(3, TimeUnit.SECONDS);
+            assertEquals(Collections.singletonList(1), selections);
+            // Robolectric advances the clock without drawing the final ViewPager animation frame.
+            banner.onPageScrollStateChanged(ViewPager.SCROLL_STATE_IDLE);
+            controller.pause();
+            main.idleFor(6, TimeUnit.SECONDS);
+            assertEquals(1, selections.size());
+            controller.resume();
             main.idleFor(2100, TimeUnit.MILLISECONDS);
-            assertEquals(start + 1, pager.getCurrentItem());
+            assertEquals(java.util.Arrays.asList(1, 2), selections);
             controller.recreate();
             main.idle();
             var activity = controller.get();

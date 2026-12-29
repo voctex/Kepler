@@ -1,0 +1,9 @@
+<resources>
+    <color name="codes_canvas">#F4F8FC</color>
+    <color name="codes_surface">#FFFFFF</color>
+    <color name="codes_ink">#142644</color>
+    <color name="codes_muted">#53667F</color>
+    <color name="codes_accent">#006764</color>
+    <color name="codes_on_accent">#FFFFFF</color>
+    <color name="codes_selected">#D2F5F0</color>
+</resources>
