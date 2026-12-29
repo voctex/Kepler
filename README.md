@@ -6,7 +6,7 @@
 
 Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 Android 示例应用。你可以用它记录本地备忘录，也可以从源码了解底部导航、滑动分页、自定义绘制和 Room 数据持久化。
 
-[快速运行](#快速运行) · [使用备忘录](#使用备忘录) · [使用汇率转换](#使用汇率转换) · [项目架构](#项目架构) · [源码导航](#源码导航) · [构建与测试](#构建与测试)
+[快速运行](#快速运行) · [使用备忘录](#使用备忘录) · [使用汇率转换](#使用汇率转换) · [扫码与生成](#扫码与生成) · [项目架构](#项目架构) · [源码导航](#源码导航) · [构建与测试](#构建与测试)
 
 ## 当前功能
 
@@ -14,7 +14,7 @@ Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 And
 
 | 标签 | 当前内容 |
 | --- | --- |
-| 推荐 | 默认打开，提供**备忘录**、**汇率转换**和**更多功能**入口 |
+| 推荐 | 默认打开，提供**备忘录**、**汇率转换**、**扫码与生成**和**更多功能**入口 |
 | 分类 | 按日常、界面和动效浏览 10 个功能，点星标收藏常用入口 |
 | 日历 | 按最后修改日期查看和编辑备忘录，有记录的日期下方带圆点 |
 | 个人 | 编辑昵称和签名、查看记录统计、打开备忘录或日历、选择外观主题 |
@@ -27,7 +27,7 @@ Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 And
 
 1. 打开仓库根目录，将 Gradle JDK 设为 17，在 SDK Manager 中确认已安装 API 37 平台和 Android SDK Build-Tools。
 2. 同步完成后，在 **Build Variants** 中为 `app` 选择 `keplerDebug`。
-3. 选择模拟器或已连接的 Android 设备，运行 `app`。启动后应看到「推荐」页的「备忘录」「汇率转换」和「更多功能」卡片。
+3. 选择 Android 7.0（API 24）及以上的模拟器或已连接设备，运行 `app`。启动后应看到「推荐」页的「备忘录」「汇率转换」「扫码与生成」和「更多功能」卡片。
 
 ### 命令行
 
@@ -82,9 +82,21 @@ Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 And
 
 首次获取汇率需要联网。页面通过 [Frankfurter](https://frankfurter.dev/) 获取欧洲央行参考汇率，并显示数据日期。缓存超过一小时后再次打开页面会自动更新，也可点击「刷新」。更新失败时仍可使用上次保存的汇率。
 
+## 扫码与生成
+
+打开 **推荐 → 扫码与生成**，可在本机生成和识别码图。
+
+- **生成**时选择二维码或条形码，输入内容后点击「生成预览」，再用「保存 PNG 图片」选择保存位置。二维码支持中文和网址，Code 128 条形码支持最多 48 个可打印 ASCII 字符。
+- **扫一扫**仅在使用相机时请求权限。也可以点击「图片识别」选择刚保存的 PNG，核对识别结果是否与原文一致。
+- **识别结果**支持复制或填入生成器。识别出的网址不会自动打开。
+
+遇到对焦慢、斜放条码难识别或复杂背景下等待时间长的问题，可查看[扫码识别与速度优化](docs/scan-optimization.md)，其中包含排查步骤、解码流程、性能复测和真机验证方法。
+
 ## 项目架构
 
-Kepler 使用单个 Android 应用模块，保留 Java 和 XML 布局。源码根包为 `com.voctex`，按职责分为四个目录。
+[应用模块](app/build.gradle) 通过 `implementation project(':codetools')` 引用独立的 [Android Library](codetools/build.gradle)。`:codetools` 包含工具界面、CameraX 相机预览、ZXing 编解码和图片读写，在[模块清单](codetools/src/main/AndroidManifest.xml)中声明页面和相机权限。两个模块均使用 Java 和 XML 布局。
+
+应用模块的源码根包为 `com.voctex`，按职责分为四个目录。
 
 | 包 | 职责 |
 | --- | --- |
@@ -107,7 +119,7 @@ flowchart LR
     D -. LiveData .-> C
 ```
 
-首页通过 `ViewPager2` 和 `TabLayoutMediator` 管理标签。分类与个人页通过 [HomeNavigation](app/src/main/java/com/voctex/core/ui/HomeNavigation.java) 发送 Fragment Result，由首页执行切换。首页、推荐卡片、备忘录和汇率界面使用 View Binding。原有轮播库和部分分页示例仍使用 AndroidX ViewPager。
+首页通过 `ViewPager2` 和 `TabLayoutMediator` 管理标签。分类与个人页通过 [HomeNavigation](app/src/main/java/com/voctex/core/ui/HomeNavigation.java) 发送 Fragment Result，由首页执行切换。首页、推荐卡片、备忘录和汇率界面使用 View Binding。Banner 2.0 和部分分页示例使用 AndroidX ViewPager。
 
 **数据库升级**沿用 `notes.db`。从 SQLite v1 升级到 Room v2 时，[迁移代码](app/src/main/java/com/voctex/data/notes/NotesDatabase.java) 只添加修改时间索引，保留旧表、主键、正文及自增序列。后续修改实体时，请同步维护数据库版本、升级路径、[导出结构](app/schemas/com.voctex.data.notes.NotesDatabase/2.json)和迁移测试。
 
@@ -116,7 +128,8 @@ flowchart LR
 | 想了解的功能 | 从这里开始 |
 | --- | --- |
 | 底部导航和侧边抽屉 | [MainActivity](app/src/main/java/com/voctex/feature/home/MainActivity.java) 绑定 `TabLayout`、`ViewPager2` 和 [首页布局](app/src/main/res/layout/activity_main.xml) |
-| 推荐页入口 | 在 [推荐页布局](app/src/main/res/layout/fragment_recommendations.xml) 添加视图，在 [RecommendationsFragment](app/src/main/java/com/voctex/feature/home/RecommendationsFragment.java) 的 `onViewCreated()` 绑定点击事件。新 Activity 还需在 [AndroidManifest.xml](app/src/main/AndroidManifest.xml) 注册 |
+| 推荐页入口 | 在 [推荐页布局](app/src/main/res/layout/fragment_recommendations.xml) 添加视图，在 [RecommendationsFragment](app/src/main/java/com/voctex/feature/home/RecommendationsFragment.java) 的 `onViewCreated()` 绑定点击事件。新 Activity 在所属模块的清单中注册 |
+| 扫码与生成 | [CodeToolsActivity](codetools/src/main/java/com/voctex/codetools/CodeToolsActivity.java) 管理工具页，[ScanActivity](codetools/src/main/java/com/voctex/codetools/ScanActivity.java) 分析相机画面，[CodeCodec](codetools/src/main/java/com/voctex/codetools/CodeCodec.java) 负责生成和识别 |
 | 备忘录界面 | [NotesActivity](app/src/main/java/com/voctex/feature/notes/NotesActivity.java) 管理[列表和编辑页](app/src/main/res/layout/activity_notes.xml)、[列表项](app/src/main/res/layout/item_note.xml)及未保存提示 |
 | 汇率转换 | [CurrencyActivity](app/src/main/java/com/voctex/feature/currency/CurrencyActivity.java) 处理金额和币种选择，[CurrencyViewModel](app/src/main/java/com/voctex/feature/currency/CurrencyViewModel.java) 通过 [CurrencyRepository](app/src/main/java/com/voctex/data/currency/CurrencyRepository.java) 获取和缓存汇率，[ExchangeRates](app/src/main/java/com/voctex/data/currency/ExchangeRates.java) 负责换算 |
 | 数据读写 | [NotesViewModel](app/src/main/java/com/voctex/feature/notes/NotesViewModel.java) 在后台串行执行任务。[NotesRepository](app/src/main/java/com/voctex/data/notes/NotesRepository.java) 为列表读取前 160 个字符，打开记录时再按主键取全文 |
@@ -149,14 +162,15 @@ flowchart LR
 
 ## 构建与测试
 
-项目使用 [Gradle 9.9.4](gradle/wrapper/gradle-wrapper.properties) 和 [Android Gradle Plugin 9.5.3](build.gradle)。[应用模块](app/build.gradle) 配置为 `minSdk 15`、`compileSdk 37`、`targetSdk 37`，使用 JDK 17 编译。
+项目使用 [Gradle 9.9.4](gradle/wrapper/gradle-wrapper.properties) 和 [Android Gradle Plugin 9.5.3](build.gradle)。[应用模块](app/build.gradle) 配置为 `minSdk 24`、`compileSdk 37`、`targetSdk 37`，使用 JDK 17 编译。
 
 下表使用 macOS / Linux 命令。Windows PowerShell 下将 `./gradlew` 替换为 `.\gradlew.bat`。
 
 | 任务 | 命令 |
 | --- | --- |
-| 运行本地单元测试和 Robolectric 测试（API 35） | `./gradlew :app:testKeplerDebugUnitTest` |
-| 使用额外安装的 JDK 21 测试 API 35 和 37 | `./gradlew :app:testKeplerDebugUnitTest -ProbolectricJdk=21` |
+| 运行两个模块的本地单元测试和 Robolectric 测试（API 35） | `./gradlew :app:testKeplerDebugUnitTest :codetools:testDebugUnitTest` |
+| 使用额外安装的 JDK 21 测试 API 35 和 37 | `./gradlew :app:testKeplerDebugUnitTest :codetools:testDebugUnitTest -ProbolectricJdk=21` |
+| 单独构建扫码工具库 | `./gradlew :codetools:assembleDebug` |
 | 构建 AndroidX Test 测试 APK | `./gradlew :app:assembleKeplerDebugAndroidTest` |
 | 在模拟器或设备上运行仪器测试 | `./gradlew :app:connectedKeplerDebugAndroidTest` |
 | 构建未签名的 Release APK | `./gradlew :app:assembleKeplerRelease` |
@@ -178,18 +192,7 @@ flowchart LR
 - 从桌面首次打开首页时，系统启动画面由首页延续约 0.8 秒。返回前台或恢复页面状态时跳过这段展示。Android 12 及以上的系统启动画面和 Android 8 及以上的自适应图标共用 [Kepler 矢量标志](app/src/main/res/drawable-v21/kepler_mark.xml)，旧版桌面图标使用 [Kepler 位图](Pics/kepler-logo.png)。
 - [示例页面基类](app/src/main/java/com/voctex/core/ui/DemoActivity.java) 使用 AppCompat 和 `OnBackPressedDispatcher` 处理返回操作。联系人示例使用 Activity Result API 申请权限。
 - [依赖配置](settings.gradle) 使用 Google Maven 与 Maven Central，Gradle 插件另使用 Gradle Plugin Portal。
-
-<details>
-<summary>重建本地轮播库 VtBanner</summary>
-
-仓库已包含 [banner-1.0.7-androidx.aar](app/libs/aars/banner-1.0.7-androidx.aar)，正常构建无需重建。如需修改轮播库，可按以下步骤生成 AndroidX 版本。
-
-1. 取用 [VtBanner 对应提交的源码](https://github.com/voctex/VtBanner/tree/d9da353b899c4357a9ca859586b8a0f262dea558/banner/src/main)，使用与 Kepler 相同版本的 Gradle 和 Android Gradle Plugin，应用 `com.android.library` 插件。
-2. 将清单的 `package` 移至模块的 `namespace`（`com.voctex.banner`），设置 `compileSdk 37` 和 `minSdk 15`。
-3. 将 `ContextCompat` 改为 `androidx.core.content.ContextCompat`，将 `ViewPager` 和 `PagerAdapter` 改为 `androidx.viewpager.widget` 下的类。
-4. 添加 `androidx.core:core:1.10.1` 和 `androidx.viewpager:viewpager:1.0.0`，运行轮播库模块的 `assembleRelease`，将生成的 AAR 按上述文件名放入 `app/libs/aars/`。
-
-</details>
+- 「更多功能」的轮播组件由 Maven Central 提供，在 [app/build.gradle](app/build.gradle) 中声明为 `io.github.voctex:banner:2.0.0`。该版本要求 Android 7.0（API 24）及以上。[FeatureMenuFragment](app/src/main/java/com/voctex/feature/examples/menu/FeatureMenuFragment.java) 使用 `schedule(2000, 4500)` 启动轮播，页面暂停时调用 `stop()`。
 
 ## 相关文章与联系
 
