@@ -3,7 +3,6 @@ package com.voctex.feature.profile;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.View;
@@ -94,19 +93,10 @@ public class ProfileFragment extends Fragment {
         }
     }
 
-    /** 取得仅供本机个人资料使用的偏好文件。 */
-    private SharedPreferences profile() {
-        return requireContext().getSharedPreferences("profile", Context.MODE_PRIVATE);
-    }
-
-    /** 展示已保存的资料，留空的字段使用本地化默认文案。 */
+    /** 与侧边栏使用相同的昵称、签名和默认文案。 */
     private void showProfile() {
-        String name = profile().getString("name", "");
-        String bio = profile().getString("bio", "");
-        ((TextView) requireView().findViewById(R.id.profile_name)).setText(
-                name.isEmpty() ? getString(R.string.profile_guest) : name);
-        ((TextView) requireView().findViewById(R.id.profile_bio)).setText(
-                bio.isEmpty() ? getString(R.string.profile_default_bio) : bio);
+        new ProfilePreferences(requireContext()).display(requireView().findViewById(R.id.profile_name),
+                requireView().findViewById(R.id.profile_bio));
     }
 
     /** 返回当前主题在选择列表中的位置。 */
@@ -125,7 +115,7 @@ public class ProfileFragment extends Fragment {
     }
 
     public static final class ProfileDialog extends DialogFragment {
-        /** 回填昵称与签名，只有保存时才写入本机偏好并刷新个人页。 */
+        /** 加载原始资料，确认后保存到侧边栏和个人页共用的偏好文件。 */
         @NonNull
         @Override
         public Dialog onCreateDialog(Bundle state) {
@@ -134,13 +124,12 @@ public class ProfileFragment extends Fragment {
             View form = View.inflate(builder.getContext(), R.layout.dialog_profile, null);
             EditText name = form.findViewById(R.id.profile_input_name);
             EditText bio = form.findViewById(R.id.profile_input_bio);
-            name.setText(page.profile().getString("name", ""));
-            bio.setText(page.profile().getString("bio", ""));
+            var profile = new ProfilePreferences(requireContext());
+            profile.fillEditor(name, bio);
             return builder.setTitle(R.string.profile_edit).setView(form)
                     .setNegativeButton(android.R.string.cancel, null)
                     .setPositiveButton(R.string.notes_save, (dialog, which) -> {
-                        page.profile().edit().putString("name", name.getText().toString().trim())
-                                .putString("bio", bio.getText().toString().trim()).apply();
+                        profile.save(name.getText().toString(), bio.getText().toString());
                         page.showProfile();
                     }).create();
         }

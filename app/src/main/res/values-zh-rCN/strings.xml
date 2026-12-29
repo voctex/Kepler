@@ -9,8 +9,10 @@
     <string name="hello_blank_fragment_fourth">这是第四个片段</string>
     <string name="permission_set">设置</string>
     <string name="permission_cancel">取消</string>
-    <string name="drawer_open">打开</string>
-    <string name="drawer_close">关闭</string>
+    <string name="drawer_open">打开侧边栏</string>
+    <string name="drawer_close">关闭侧边栏</string>
+    <string name="drawer_tools">快捷工具</string>
+    <string name="drawer_view_profile">查看个人资料</string>
     <string name="recommendations_empty">暂无推荐内容</string>
     <string name="main_tab0">推荐</string>
     <string name="main_tab1">分类</string>

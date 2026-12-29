@@ -18,8 +18,10 @@
     <string name="permission_cancel">Cancel</string>
 
     <!--navigation-->
-    <string name="drawer_open">Open</string>
-    <string name="drawer_close">Close</string>
+    <string name="drawer_open">Open navigation menu</string>
+    <string name="drawer_close">Close navigation menu</string>
+    <string name="drawer_tools">Quick tools</string>
+    <string name="drawer_view_profile">View profile</string>
     <string name="recommendations_empty">No recommendations yet</string>
     <string name="main_tab0">For you</string>
     <string name="main_tab1">Browse</string>

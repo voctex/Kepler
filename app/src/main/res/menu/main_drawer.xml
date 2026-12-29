@@ -1,49 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <group android:checkableBehavior="single">
-
-        <item
-            android:id="@+id/items1"
-            android:title="分组一">
-            <menu>
-                <group android:checkableBehavior="single">
-                    <item
-                        android:id="@+id/navigation_item_home"
-                        android:icon="@mipmap/ic_launcher"
-                        android:title="首页" />
-                    <item
-                        android:id="@+id/navigation_item_blog"
-                        android:icon="@mipmap/ic_launcher"
-                        android:title="博客" />
-                    <item
-                        android:id="@+id/navigation_item_about"
-                        android:icon="@mipmap/ic_launcher"
-                        android:title="关于" />
-                </group>
-            </menu>
-        </item>
-        <item
-            android:id="@+id/items2"
-            android:title="分组二">
-            <menu>
-                <group android:checkableBehavior="single">
-                    <item
-                        android:id="@+id/navigation_item_home2"
-                        android:icon="@mipmap/ic_launcher"
-                        android:title="首页" />
-                    <item
-                        android:id="@+id/navigation_item_blog2"
-                        android:icon="@mipmap/ic_launcher"
-                        android:title="博客" />
-                    <item
-                        android:id="@+id/navigation_item_about2"
-                        android:icon="@mipmap/ic_launcher"
-                        android:title="关于" />
-                </group>
-            </menu>
-        </item>
-
+    <group android:id="@+id/drawer_pages" android:checkableBehavior="single">
+        <item android:id="@+id/drawer_recommendations"
+            android:icon="@drawable/ic_home_discover" android:title="@string/main_tab0" />
+        <item android:id="@+id/drawer_categories"
+            android:icon="@drawable/ic_home_grid" android:title="@string/main_tab1" />
+        <item android:id="@+id/drawer_calendar"
+            android:icon="@drawable/ic_home_calendar" android:title="@string/main_tab2" />
+        <item android:id="@+id/drawer_profile"
+            android:icon="@drawable/ic_home_profile" android:title="@string/main_tab3" />
     </group>
 
+    <item android:title="@string/drawer_tools">
+        <menu>
+            <item android:id="@+id/drawer_notes"
+                android:icon="@drawable/profile_notes" android:title="@string/notes" />
+            <item android:id="@+id/drawer_currency"
+                android:icon="@drawable/category_currency" android:title="@string/currency_title" />
+            <item android:id="@+id/drawer_more"
+                android:icon="@drawable/drawer_toolbox" android:title="@string/more_features" />
+        </menu>
+    </item>
 </menu>
