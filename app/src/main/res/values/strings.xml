@@ -25,13 +25,30 @@
     <string name="recommendations_empty">No recommendations yet</string>
     <string name="main_tab0">For you</string>
     <string name="main_tab1">Browse</string>
-    <string name="main_tab2">Calendar</string>
+    <string name="main_tab2">Records</string>
+    <string name="records_heading">Records</string>
+    <string name="records_new_note">New note</string>
+    <string name="records_stat_month">This month</string>
+    <string name="records_stat_days">Active days</string>
+    <string name="records_stat_notes">All notes</string>
+    <string name="records_view_month">Month</string>
+    <string name="records_view_week">Week</string>
+    <string name="records_filter_all">All</string>
+    <string name="records_filter_notes">Notes</string>
+    <string name="records_filter_nfc">NFC</string>
+    <string name="records_badge_note">Note</string>
+    <string name="records_badge_nfc_read">NFC read</string>
+    <string name="records_badge_nfc_write">NFC write</string>
     <string name="calendar_today">Today</string>
     <string name="calendar_previous">Previous week</string>
     <string name="calendar_next">Next week</string>
-    <string name="calendar_notes">Notes updated this day · %1$d</string>
-    <string name="calendar_empty">No notes updated on this day</string>
-    <string name="calendar_marked">%1$s, has notes</string>
+    <string name="calendar_previous_month">Previous month</string>
+    <string name="calendar_next_month">Next month</string>
+    <string name="calendar_notes">%1$d records on this day</string>
+    <string name="calendar_empty">No records on this day</string>
+    <string name="calendar_empty_notes">No notes updated on this day</string>
+    <string name="calendar_empty_nfc">No NFC activity on this day</string>
+    <string name="calendar_marked">%1$s, has records</string>
     <string name="main_tab3">Profile</string>
 
     <!-- TODO: Remove or change this placeholder text -->

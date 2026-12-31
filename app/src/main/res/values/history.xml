@@ -1,0 +1,32 @@
+<resources>
+    <string name="history_title">On this day</string>
+    <string name="history_hint">Explore historic events on this date</string>
+    <string name="category_history_hint">Explore events on this day in history</string>
+    <string name="history_refresh">Refresh</string>
+    <string name="history_today">Today</string>
+    <string name="history_previous_day">Previous day</string>
+    <string name="history_next_day">Next day</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_events">Events</string>
+    <string name="history_filter_births">Births</string>
+    <string name="history_filter_deaths">Deaths</string>
+    <string name="history_badge_event">Event</string>
+    <string name="history_badge_birth">Birth</string>
+    <string name="history_badge_death">Death</string>
+    <string name="history_year_ad">%1$d</string>
+    <string name="history_year_bc">%1$d BC</string>
+    <string name="history_years_ago">%1$d yrs ago</string>
+    <string name="history_this_year">This year</string>
+    <string name="history_summary_count">%1$d stories</string>
+    <string name="history_source_loading">Fetching online stories…</string>
+    <string name="history_source_online">Online encyclopedia · %1$d stories</string>
+    <string name="history_source_cached">Saved offline · %1$d stories</string>
+    <string name="history_source_builtin">Offline curated picks · %1$d stories</string>
+    <string name="history_source_builtin_month">Offline monthly picks · %1$d stories (refresh online for full day)</string>
+    <string name="history_empty_category">No stories in this category for this date</string>
+    <string name="history_copy">Copy</string>
+    <string name="history_copied">Copied to clipboard</string>
+    <string name="history_save_note">Save as note</string>
+    <string name="history_saved_note">Saved to notes</string>
+    <string name="history_close">Close</string>
+</resources>

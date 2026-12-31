@@ -1,0 +1,88 @@
+<resources>
+    <!-- 折叠工具栏示例 -->
+    <string name="collapsing_subtitle">视差页头 · 吸顶工具栏 · 滚动联动按钮</string>
+    <string name="collapsing_state_expanded">页头已展开</string>
+    <string name="collapsing_state_scrolling">正在折叠… %1$d%%</string>
+    <string name="collapsing_state_collapsed">工具栏已吸顶</string>
+    <string name="collapsing_fab_desc">回到顶部</string>
+    <string name="collapsing_scroll_top">已回到顶部并展开页头</string>
+    <string name="collapsing_sec1_tag">视差滚动</string>
+    <string name="collapsing_sec1_title">视差头图与渐变遮罩</string>
+    <string name="collapsing_sec1_body">向上滑动时头图按 0.6 倍速视差上移，底部叠加平滑渐变遮罩，让展开态白色大标题在任何背景图上都清晰锐利。</string>
+    <string name="collapsing_sec2_tag">吸顶过渡</string>
+    <string name="collapsing_sec2_title">标题缩放与工具栏吸顶</string>
+    <string name="collapsing_sec2_body">CollapsingToolbarLayout 自动插值标题字号并淡入主题色底栏，确保返回按钮与标题在日间与夜间模式下始终高对比度可读。</string>
+    <string name="collapsing_sec3_tag">滚动联动</string>
+    <string name="collapsing_sec3_title">悬浮按钮手势联动</string>
+    <string name="collapsing_sec3_body">向下阅读时悬浮按钮自动收起减少遮挡，上滑时自动出现；点击悬浮按钮即可平滑回到顶部并重新展开折叠页头。</string>
+    <string name="collapsing_sec4_tag">原生流畅</string>
+    <string name="collapsing_sec4_title">离线可用的原生嵌套滚动</string>
+    <string name="collapsing_sec4_body">移除了原 NestedScrollView 嵌套 WebView 的滚动冲突和断网白屏问题，采用原生卡片列表完整适配状态栏与暗黑模式。</string>
+
+    <!-- 列表布局（Toolbar + TabLayout）示例 -->
+    <string name="gallery_tab_linear">线性列表</string>
+    <string name="gallery_tab_grid">网格布局</string>
+    <string name="gallery_tab_staggered">瀑布流</string>
+    <string name="gallery_item_title">示例卡片 #%1$02d</string>
+    <string name="gallery_linear_desc">单列纵向排布，适合展示带标题与摘要的清晰阅读流。</string>
+    <string name="gallery_grid_desc">双列等宽网格卡片，信息密度适中且视觉整齐。</string>
+    <string name="gallery_staggered_short">紧凑型瀑布流卡片，节奏轻快。</string>
+    <string name="gallery_staggered_long">不定高瀑布流卡片，根据多行正文自然错落排列，充分展现双列交错布局的视觉韵律与留白层次。</string>
+    <string name="gallery_item_clicked">已选择 %1$s</string>
+
+    <!-- SlideTabView 滑动标签示例 -->
+    <string name="slidetab_tab_distance">距离</string>
+    <string name="slidetab_tab_price">资费</string>
+    <string name="slidetab_tab_popular">热度</string>
+    <string name="slidetab_tab_rating">评分</string>
+    <string name="slidetab_sort_toggle">排序图标</string>
+    <string name="slidetab_order_default">默认顺序</string>
+    <string name="slidetab_order_asc">升序排列 ↑</string>
+    <string name="slidetab_order_desc">降序排列 ↓</string>
+    <string name="slidetab_status_summary">%1$s · %2$s</string>
+
+    <!-- 水波与圆弧动效工坊 -->
+    <string name="wave_reset">重置</string>
+    <string name="wave_tab_both">联动预览</string>
+    <string name="wave_tab_wave">水波工坊</string>
+    <string name="wave_tab_arc">圆弧工坊</string>
+    <string name="wave_pane_wave_label">水波扩散</string>
+    <string name="wave_pane_arc_label">动感圆弧</string>
+    <string name="wave_stage_hint_both">轻触任意画布即可激起交互水波或发射脉冲光环</string>
+    <string name="wave_stage_hint_wave">在画布任意位置轻触，即可从落点激起涟漪水波</string>
+    <string name="wave_stage_hint_arc">轻触画布或点击发射脉冲，向外释放高亮光环</string>
+    <string name="wave_state_playing">播放中 · %1$.1fx</string>
+    <string name="wave_state_paused">已暂停 · %1$.1fx</string>
+    <string name="wave_action_pause">暂停动效</string>
+    <string name="wave_action_play">继续播放</string>
+    <string name="wave_action_pulse">发射脉冲</string>
+    <string name="wave_palette_section">配色方案</string>
+    <string name="wave_palette_teal">开普勒青</string>
+    <string name="wave_palette_ocean">星海深蓝</string>
+    <string name="wave_palette_amber">琥珀流金</string>
+    <string name="wave_palette_violet">极光暮紫</string>
+    <string name="wave_palette_coral">星云珊瑚</string>
+    <string name="wave_controls_section">参数调谐</string>
+    <string name="wave_speed_label">动画速度</string>
+    <string name="wave_speed_value">%1$.1fx</string>
+    <string name="wave_section_wave">水波参数</string>
+    <string name="wave_style_ripple">经典扩散</string>
+    <string name="wave_style_ring">极简线框</string>
+    <string name="wave_style_radar">径向光晕</string>
+    <string name="wave_interval_label">波纹间距</string>
+    <string name="wave_interval_value">%1$d dp</string>
+    <string name="wave_fill_label">实心渐变填充</string>
+    <string name="wave_origin_bottom_label">底部喷泉扩散</string>
+    <string name="wave_section_arc">圆弧参数</string>
+    <string name="arc_mode_rings">多层脉冲</string>
+    <string name="arc_mode_rotating">双轨圆弧</string>
+    <string name="arc_mode_breathing">呼吸圆弧</string>
+    <string name="arc_mode_radar">雷达扫描</string>
+    <string name="arc_count_label">环 / 弧层数</string>
+    <string name="arc_count_value">%1$d 层</string>
+    <string name="arc_sweep_label">圆弧跨度</string>
+    <string name="arc_sweep_value">%1$d°</string>
+    <string name="arc_sweep_full">360° 完整圆环</string>
+    <string name="arc_stroke_label">线条粗细</string>
+    <string name="arc_stroke_value">%1$.1f dp</string>
+</resources>

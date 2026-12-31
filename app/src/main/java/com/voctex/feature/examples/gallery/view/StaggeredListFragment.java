@@ -3,21 +3,17 @@ package com.voctex.feature.examples.gallery.view;
 import android.os.Bundle;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.voctex.R;
-import com.voctex.core.ui.DemoFragment;
 import com.voctex.feature.examples.gallery.adapter.DemoListAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by mac_xihao on 17/6/28.
- * 瀑布流
- */
+/** 双列不定高瀑布流布局示例。 */
 public class StaggeredListFragment extends PalettePageFragment {
     @Override
     protected int getLayout() {
@@ -26,40 +22,34 @@ public class StaggeredListFragment extends PalettePageFragment {
 
     @Override
     protected void initView() {
-        RecyclerView recyclerView = ((RecyclerView) mViewGroup.findViewById(R.id.tablayout3_recyclerview));
-
+        RecyclerView recyclerView = mViewGroup.findViewById(R.id.tablayout3_recyclerview);
         recyclerView.setHasFixedSize(true);
         recyclerView.setItemAnimator(new DefaultItemAnimator());
 
-        //设置一个垂直方向的瀑布流 manager
-        int orientation = StaggeredGridLayoutManager.VERTICAL;
-        StaggeredGridLayoutManager layout = new StaggeredGridLayoutManager(2, orientation);
+        StaggeredGridLayoutManager layout = new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL);
         layout.setGapStrategy(StaggeredGridLayoutManager.GAP_HANDLING_NONE);
         recyclerView.setLayoutManager(layout);
 
-        List<String> mList = new ArrayList<>();
-        for (int i = 0; i < 20; i++) {
-            if (i % 2 == 1) {
-                mList.add("位置为：" + i + "----那天我从你的门前过");
-            } else {
-                mList.add("位置为：" + i);
-            }
+        List<String> items = new ArrayList<>();
+        String shortDesc = getString(R.string.gallery_staggered_short);
+        String longDesc = getString(R.string.gallery_staggered_long);
+        for (int i = 1; i <= 18; i++) {
+            String desc = (i % 3 == 1 || i % 2 == 0) ? longDesc : shortDesc;
+            items.add(getString(R.string.gallery_item_title, i) + "\n" + desc);
         }
 
-        DemoListAdapter tabLayoutAdapter = new DemoListAdapter(recyclerView, mList);
-
-        recyclerView.setAdapter(tabLayoutAdapter);
-
+        DemoListAdapter adapter = new DemoListAdapter(recyclerView, items);
+        adapter.setOnItemClickListener((view, data, position) -> {
+            String text = String.valueOf(data);
+            String title = text.contains("\n") ? text.substring(0, text.indexOf('\n')) : text;
+            Snackbar.make(recyclerView, getString(R.string.gallery_item_clicked, title), Snackbar.LENGTH_SHORT).show();
+        });
+        recyclerView.setAdapter(adapter);
     }
 
-    /**
-     * 静态工厂方法需要一个int型的值来初始化fragment的参数，
-     * 然后返回新的fragment到调用者
-     */
     public static StaggeredListFragment newInstance() {
         StaggeredListFragment f = new StaggeredListFragment();
-        Bundle args = new Bundle();
-        f.setArguments(args);
+        f.setArguments(new Bundle());
         return f;
     }
 }

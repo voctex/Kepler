@@ -14,7 +14,10 @@ import com.voctex.databinding.FragmentRecommendationsBinding;
 import com.voctex.databinding.ItemRecommendationBinding;
 import com.voctex.feature.currency.CurrencyActivity;
 import com.voctex.feature.examples.menu.MoreFeaturesActivity;
+import com.voctex.feature.examples.nfc.NfcReaderActivity;
+import com.voctex.feature.history.HistoryTodayActivity;
 import com.voctex.feature.notes.NotesActivity;
+import com.voctex.feature.radix.RadixConverterActivity;
 
 public final class RecommendationsFragment extends Fragment {
     /** 指定可滚动的推荐页布局。 */
@@ -22,7 +25,7 @@ public final class RecommendationsFragment extends Fragment {
         super(R.layout.fragment_recommendations);
     }
 
-    /** 为当前推荐页绑定本地功能和独立扫码模块的入口。 */
+    /** 为推荐页绑定备忘录、汇率、扫码、NFC 读写、进制转换、历史上的今天和更多功能入口。 */
     @Override
     public void onViewCreated(@NonNull View view, Bundle state) {
         var binding = FragmentRecommendationsBinding.bind(view);
@@ -33,6 +36,12 @@ public final class RecommendationsFragment extends Fragment {
         bindEntry(binding.codesEntry, com.voctex.codetools.R.drawable.codes_entry_icon,
                 com.voctex.codetools.R.string.codes_title, com.voctex.codetools.R.string.codes_hint,
                 CodeToolsActivity.class);
+        bindEntry(binding.nfcEntry, R.drawable.nfc_tag,
+                R.string.nfc_title, R.string.nfc_hint, NfcReaderActivity.class);
+        bindEntry(binding.radixEntry, R.drawable.radix_convert,
+                R.string.radix_title, R.string.radix_hint, RadixConverterActivity.class);
+        bindEntry(binding.historyEntry, R.drawable.history_today,
+                R.string.history_title, R.string.history_hint, HistoryTodayActivity.class);
         bindEntry(binding.moreFeaturesEntry, R.drawable.more_features,
                 R.string.more_features, R.string.more_features_hint, MoreFeaturesActivity.class);
     }

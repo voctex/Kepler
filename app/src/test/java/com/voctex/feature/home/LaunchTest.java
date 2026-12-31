@@ -38,7 +38,7 @@ public class LaunchTest {
         }
     }
 
-    /** Verifies the tabs and recommendation destinations, including the code tools library. */
+    /** Verifies all tabs and recommendation destinations, including the private NFC reader. */
     @Test
     @Config(qualifiers = "zh-rCN-night")
     public void homeOpensInChineseNightMode() {
@@ -68,6 +68,27 @@ public class LaunchTest {
             var tools = shadowOf(controller.get()).getNextStartedActivity();
             assertEquals(com.voctex.codetools.CodeToolsActivity.class.getName(),
                     tools.resolveActivityInfo(controller.get().getPackageManager(), 0).name);
+            var nfc = controller.get().findViewById(R.id.nfc_entry);
+            assertEquals("NFC 读写", nfc.<android.widget.TextView>findViewById(R.id.entry_title).getText());
+            nfc.performClick();
+            var reader = shadowOf(controller.get()).getNextStartedActivity();
+            var info = reader.resolveActivityInfo(controller.get().getPackageManager(), 0);
+            assertEquals(com.voctex.feature.examples.nfc.NfcReaderActivity.class.getName(), info.name);
+            org.junit.Assert.assertFalse(info.exported);
+            var radix = controller.get().findViewById(R.id.radix_entry);
+            assertEquals("进制转换", radix.<android.widget.TextView>findViewById(R.id.entry_title).getText());
+            radix.performClick();
+            var converter = shadowOf(controller.get()).getNextStartedActivity();
+            var converterInfo = converter.resolveActivityInfo(controller.get().getPackageManager(), 0);
+            assertEquals(com.voctex.feature.radix.RadixConverterActivity.class.getName(), converterInfo.name);
+            org.junit.Assert.assertFalse(converterInfo.exported);
+            var history = controller.get().findViewById(R.id.history_entry);
+            assertEquals("历史上的今天", history.<android.widget.TextView>findViewById(R.id.entry_title).getText());
+            history.performClick();
+            var historyIntent = shadowOf(controller.get()).getNextStartedActivity();
+            var historyInfo = historyIntent.resolveActivityInfo(controller.get().getPackageManager(), 0);
+            assertEquals(com.voctex.feature.history.HistoryTodayActivity.class.getName(), historyInfo.name);
+            org.junit.Assert.assertFalse(historyInfo.exported);
             var more = controller.get().findViewById(R.id.more_features_entry);
             android.widget.TextView moreTitle = more.findViewById(R.id.entry_title);
             assertEquals("更多功能", moreTitle.getText());
@@ -78,11 +99,14 @@ public class LaunchTest {
         }
     }
 
-    /** Checks that all four recommendation cards survive a return to the home page. */
+    /** Checks that all seven recommendation cards survive a return to the home page. */
     private static void assertRecommendations(MainActivity activity) {
         assertNotNull(activity.findViewById(R.id.notes_entry));
         assertNotNull(activity.findViewById(R.id.currency_entry));
         assertNotNull(activity.findViewById(R.id.codes_entry));
+        assertNotNull(activity.findViewById(R.id.nfc_entry));
+        assertNotNull(activity.findViewById(R.id.radix_entry));
+        assertNotNull(activity.findViewById(R.id.history_entry));
         assertNotNull(activity.findViewById(R.id.more_features_entry));
         assertNull(activity.findViewById(R.id.first_banner));
         assertNull(activity.findViewById(R.id.first_recyclerview));

@@ -1,0 +1,88 @@
+<resources>
+    <!-- Collapsing toolbar demo -->
+    <string name="collapsing_subtitle">Parallax header · Pinned toolbar · Scroll-aware FAB</string>
+    <string name="collapsing_state_expanded">Header expanded</string>
+    <string name="collapsing_state_scrolling">Collapsing… %1$d%%</string>
+    <string name="collapsing_state_collapsed">Toolbar pinned</string>
+    <string name="collapsing_fab_desc">Scroll to top</string>
+    <string name="collapsing_scroll_top">Returned to top</string>
+    <string name="collapsing_sec1_tag">PARALLAX</string>
+    <string name="collapsing_sec1_title">Parallax Hero Banner</string>
+    <string name="collapsing_sec1_body">As you scroll down, the hero image translates at 0.6x speed while a subtle gradient scrim keeps the expanded title legible against any backdrop.</string>
+    <string name="collapsing_sec2_tag">PINNED BAR</string>
+    <string name="collapsing_sec2_title">Smooth Title &amp; Scrim Transition</string>
+    <string name="collapsing_sec2_body">CollapsingToolbarLayout interpolates the title size and fades in the primary color scrim so navigation controls remain clear in both light and dark themes.</string>
+    <string name="collapsing_sec3_tag">COORDINATOR</string>
+    <string name="collapsing_sec3_title">Scroll-Aware Floating Action</string>
+    <string name="collapsing_sec3_body">Scrolling down hides the floating button to maximize reading space; scrolling back up or tapping the button expands the header and scrolls smoothly to the top.</string>
+    <string name="collapsing_sec4_tag">OFFLINE READY</string>
+    <string name="collapsing_sec4_title">Native Nested Scrolling</string>
+    <string name="collapsing_sec4_body">Replacing the legacy WebView inside NestedScrollView eliminates nested scroll conflicts and renders cleanly offline with full dark-mode support.</string>
+
+    <!-- Layout gallery (Toolbar + TabLayout) demo -->
+    <string name="gallery_tab_linear">List</string>
+    <string name="gallery_tab_grid">Grid</string>
+    <string name="gallery_tab_staggered">Masonry</string>
+    <string name="gallery_item_title">Card #%1$02d</string>
+    <string name="gallery_linear_desc">Single-column vertical list with comfortable reading rhythm.</string>
+    <string name="gallery_grid_desc">Two-column uniform grid ideal for compact visual items.</string>
+    <string name="gallery_staggered_short">Compact masonry tile with balanced spacing.</string>
+    <string name="gallery_staggered_long">Variable-height masonry card showcasing how multi-line descriptions naturally stagger across adjacent columns without leaving awkward gaps.</string>
+    <string name="gallery_item_clicked">Selected %1$s</string>
+
+    <!-- SlideTabView demo -->
+    <string name="slidetab_tab_distance">Distance</string>
+    <string name="slidetab_tab_price">Fare</string>
+    <string name="slidetab_tab_popular">Popular</string>
+    <string name="slidetab_tab_rating">Rating</string>
+    <string name="slidetab_sort_toggle">Sort</string>
+    <string name="slidetab_order_default">Default order</string>
+    <string name="slidetab_order_asc">Ascending ↑</string>
+    <string name="slidetab_order_desc">Descending ↓</string>
+    <string name="slidetab_status_summary">%1$s · %2$s</string>
+
+    <!-- Wave & Arc motion lab -->
+    <string name="wave_reset">Reset</string>
+    <string name="wave_tab_both">Combined</string>
+    <string name="wave_tab_wave">Ripples</string>
+    <string name="wave_tab_arc">Arcs</string>
+    <string name="wave_pane_wave_label">Circle Wave</string>
+    <string name="wave_pane_arc_label">Dynamic Arc</string>
+    <string name="wave_stage_hint_both">Tap either canvas to spawn interactive ripples or pulses</string>
+    <string name="wave_stage_hint_wave">Tap anywhere on the canvas to spawn a ripple from your finger</string>
+    <string name="wave_stage_hint_arc">Tap the canvas or Emit Pulse to launch a highlight ring</string>
+    <string name="wave_state_playing">Playing · %1$.1fx</string>
+    <string name="wave_state_paused">Paused · %1$.1fx</string>
+    <string name="wave_action_pause">Pause</string>
+    <string name="wave_action_play">Play</string>
+    <string name="wave_action_pulse">Emit pulse</string>
+    <string name="wave_palette_section">Color Palette</string>
+    <string name="wave_palette_teal">Kepler Teal</string>
+    <string name="wave_palette_ocean">Starlight Blue</string>
+    <string name="wave_palette_amber">Solar Amber</string>
+    <string name="wave_palette_violet">Aurora Violet</string>
+    <string name="wave_palette_coral">Nebula Coral</string>
+    <string name="wave_controls_section">Motion Tuning</string>
+    <string name="wave_speed_label">Animation Speed</string>
+    <string name="wave_speed_value">%1$.1fx</string>
+    <string name="wave_section_wave">Ripple Settings</string>
+    <string name="wave_style_ripple">Classic</string>
+    <string name="wave_style_ring">Wireframe</string>
+    <string name="wave_style_radar">Glow</string>
+    <string name="wave_interval_label">Wave Spacing</string>
+    <string name="wave_interval_value">%1$d dp</string>
+    <string name="wave_fill_label">Soft Fill</string>
+    <string name="wave_origin_bottom_label">Bottom Origin</string>
+    <string name="wave_section_arc">Arc Settings</string>
+    <string name="arc_mode_rings">Pulse Rings</string>
+    <string name="arc_mode_rotating">Dual Orbits</string>
+    <string name="arc_mode_breathing">Breathing Arc</string>
+    <string name="arc_mode_radar">Radar Sweep</string>
+    <string name="arc_count_label">Layers</string>
+    <string name="arc_count_value">%1$d layers</string>
+    <string name="arc_sweep_label">Arc Sweep</string>
+    <string name="arc_sweep_value">%1$d°</string>
+    <string name="arc_sweep_full">360° full ring</string>
+    <string name="arc_stroke_label">Stroke Width</string>
+    <string name="arc_stroke_value">%1$.1f dp</string>
+</resources>

@@ -4,23 +4,17 @@
     android:orientation="vertical" android:fitsSystemWindows="true"
     android:background="@color/colorPrimary">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:minHeight="56dp" android:gravity="center_vertical">
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/notes_back" android:layout_width="52dp" android:layout_height="52dp"
-            android:background="?attr/selectableItemBackground" android:rotation="180"
-            android:contentDescription="@string/notes_back"
-            app:srcCompat="@drawable/notes_arrow" app:tint="@android:color/white" />
-        <TextView android:id="@+id/notes_heading"
-            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="@string/notes" android:textSize="20sp"
-            android:textColor="@android:color/white" android:textStyle="bold" />
-        <Button android:id="@+id/notes_action"
+    <com.voctex.core.widget.KeplerToolbar
+        android:id="@+id/notes_toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="@string/notes">
+        <Button android:id="@+id/notes_action" android:layout_gravity="end"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:minHeight="48dp" android:text="@string/notes_add"
             android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
             android:background="?attr/selectableItemBackground" />
-    </LinearLayout>
+    </com.voctex.core.widget.KeplerToolbar>
 
     <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent"
         android:background="@color/home_canvas">
@@ -48,6 +42,31 @@
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:background="@color/home_surface" android:orientation="vertical"
             android:padding="20dp" android:visibility="gone">
+            <LinearLayout android:id="@+id/notes_datetime_bar"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="18dp" android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_home_calendar" app:tint="@color/home_active" />
+                <Button android:id="@+id/notes_date"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp" android:minHeight="40dp" android:minWidth="0dp"
+                    android:paddingStart="10dp" android:paddingEnd="10dp"
+                    android:background="@drawable/radix_segment_active"
+                    android:contentDescription="@string/notes_date_change"
+                    android:textAllCaps="false" android:textColor="@color/home_active"
+                    android:textSize="13sp" android:textStyle="bold" />
+                <Button android:id="@+id/notes_time"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:minHeight="40dp" android:minWidth="0dp"
+                    android:paddingStart="10dp" android:paddingEnd="10dp"
+                    android:background="@drawable/category_card"
+                    android:contentDescription="@string/notes_time_change"
+                    android:textAllCaps="false" android:textColor="@color/home_muted"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
             <EditText android:id="@+id/notes_title"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:background="@null" android:minHeight="48dp" android:maxLength="120"

@@ -4,18 +4,17 @@
     android:orientation="vertical" android:fitsSystemWindows="true"
     android:background="@color/colorPrimary">
 
-    <androidx.appcompat.widget.Toolbar
+    <com.voctex.core.widget.KeplerToolbar
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:minHeight="56dp" android:id="@+id/currency_toolbar"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:navigationIcon="?attr/homeAsUpIndicator" app:navigationContentDescription="@string/notes_back"
-        app:title="@string/currency_title" app:titleTextColor="@android:color/white">
+        app:title="@string/currency_title">
         <Button android:id="@+id/currency_refresh" android:layout_gravity="end"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:minHeight="48dp" android:text="@string/currency_refresh"
             android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
             android:background="?attr/selectableItemBackground" />
-    </androidx.appcompat.widget.Toolbar>
+    </com.voctex.core.widget.KeplerToolbar>
 
     <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
         android:background="@color/home_canvas" android:clipToPadding="false" android:padding="16dp">

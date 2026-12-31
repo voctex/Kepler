@@ -36,9 +36,14 @@ public final class NotesRepository implements Closeable {
         return dao.find(id);
     }
 
-    /** 主键为零时新增，否则只更新已有记录，返回是否成功。 */
+    /** 主键为零时新增，否则只更新已有记录，默认使用当前时间戳。 */
     public boolean save(long id, String title, String body) {
-        Note note = new Note(id == 0 ? null : id, title, body, System.currentTimeMillis());
+        return save(id, title, body, System.currentTimeMillis());
+    }
+
+    /** 主键为零时新增，否则只更新已有记录，并写入指定的记录时间戳。 */
+    public boolean save(long id, String title, String body, long updated) {
+        Note note = new Note(id == 0 ? null : id, title, body, updated);
         return id == 0 ? dao.insert(note) > 0 : dao.update(note) == 1;
     }
 

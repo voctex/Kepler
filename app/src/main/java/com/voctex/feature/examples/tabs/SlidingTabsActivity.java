@@ -2,59 +2,74 @@ package com.voctex.feature.examples.tabs;
 
 import android.os.Bundle;
 
-import androidx.fragment.app.Fragment;
+import androidx.core.content.ContextCompat;
 
 import com.voctex.R;
 import com.voctex.core.ui.DemoActivity;
 import com.voctex.core.widget.slidetab.SlideTabItem;
 import com.voctex.core.widget.slidetab.SlideTabView;
+import com.voctex.databinding.ActivitySlidingTabsBinding;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/** SlideTabView 滑动标签示例：支持平滑圆角滑块、暗黑主题适配与升降序联动重排。 */
 public class SlidingTabsActivity extends DemoActivity {
+    private ActivitySlidingTabsBinding binding;
+    private final SlidePageFragment[] fragments = new SlidePageFragment[4];
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_sliding_tabs);
-
+        binding = ActivitySlidingTabsBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         initView();
     }
 
-
-
-    private SlidePageFragment text1=new SlidePageFragment();
-    private SlidePageFragment text2=new SlidePageFragment();
-    private SlidePageFragment text3=new SlidePageFragment();
-    private SlidePageFragment text4=new SlidePageFragment();
-
-    private Fragment[] fragments = {text1, text2, text3,text4};
-
-    private void initView(){
-
-        SlideTabView slideTabView= (SlideTabView) findViewById(R.id.show_slidetab);
-
-        List<SlideTabItem> fragmentList = new ArrayList<>();
-        String[] titleTexts = new String[]{"距离", "资费", "当前", "第四"};
-        for (int i = 0; i < titleTexts.length; i++) {
-            Bundle mBundle = new Bundle();
-            mBundle.putInt("key",i);
-            fragments[i].setArguments(mBundle);// 传不同值代表不同类型显示不同片段
-            SlideTabItem fragTextBean = new SlideTabItem();
-            fragTextBean.setText(titleTexts[i]);
-            fragTextBean.setFragment(fragments[i]);
-            fragmentList.add(fragTextBean);
+    private void initView() {
+        setSupportActionBar(binding.slidetabToolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setTitle(R.string.category_tabs);
         }
-        slideTabView.initAll(fragmentList, getSupportFragmentManager());
-        slideTabView.setTopLayoutHeight(40);
-        slideTabView.setTitleTextSize(16);
-        slideTabView.setLineColor(0xff1cadf7);
-        slideTabView.setSeleteTextColor(0xff1cadf7);
+        binding.slidetabToolbar.setNavigationOnClickListener(v -> finish());
+
+        int[] titleRes = {
+                R.string.slidetab_tab_distance,
+                R.string.slidetab_tab_price,
+                R.string.slidetab_tab_popular,
+                R.string.slidetab_tab_rating
+        };
+        List<SlideTabItem> tabItems = new ArrayList<>(titleRes.length);
+        for (int i = 0; i < titleRes.length; i++) {
+            fragments[i] = SlidePageFragment.newInstance(i);
+            SlideTabItem item = new SlideTabItem();
+            item.setText(getString(titleRes[i]));
+            item.setFragment(fragments[i]);
+            tabItems.add(item);
+        }
+
+        SlideTabView slideTabView = binding.showSlidetab;
+        slideTabView.initAll(tabItems, getSupportFragmentManager());
+        slideTabView.setTopLayoutHeight(48);
+        slideTabView.setTitleTextSize(15);
+        int activeColor = ContextCompat.getColor(this, R.color.home_active);
+        int mutedColor = ContextCompat.getColor(this, R.color.home_muted);
+        slideTabView.setLineColor(activeColor);
+        slideTabView.setSeleteTextColor(activeColor);
+        slideTabView.setTitleTextColor(mutedColor);
         slideTabView.setCanSlideForTabLine(true);
+        slideTabView.setOrderViewVisible(true);
+        slideTabView.setOnOrderChangeListener((clickItem, orderStatus) -> {
+            if (clickItem >= 0 && clickItem < fragments.length && fragments[clickItem] != null) {
+                fragments[clickItem].setOrderStatus(orderStatus);
+            }
+        });
 
-
+        binding.slidetabSortToggle.setOnClickListener(v -> {
+            boolean nextVisible = !slideTabView.isOrderViewVisible();
+            slideTabView.setOrderViewVisible(nextVisible);
+            binding.slidetabSortToggle.setAlpha(nextVisible ? 1f : 0.65f);
+        });
     }
-
-
 }

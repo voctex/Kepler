@@ -1,0 +1,64 @@
+<resources>
+    <string name="radix_title">Base converter</string>
+    <string name="radix_hint">Hex to ASCII, UTF-8 text &amp; multi-base conversion</string>
+    <string name="radix_clear">Clear</string>
+    <string name="radix_copy">Copy</string>
+    <string name="radix_copied">Copied to clipboard</string>
+    <string name="radix_mode_text">Hex / Text</string>
+    <string name="radix_mode_number">Number bases</string>
+    <string name="radix_source_format">Input format</string>
+    <string name="radix_source_base">Input base</string>
+    <string name="radix_choose_format">Choose input format</string>
+    <string name="radix_choose_source_base">Choose input base</string>
+    <string name="radix_choose_target_base">Choose custom base</string>
+    <string name="radix_change_base">Change</string>
+
+    <string name="radix_fmt_hex">Hexadecimal (Hex)</string>
+    <string name="radix_fmt_utf8">UTF-8 string</string>
+    <string name="radix_fmt_ascii">ASCII text</string>
+    <string name="radix_fmt_binary">Binary bytes (BIN)</string>
+    <string name="radix_fmt_decimal">Decimal bytes (DEC)</string>
+    <string name="radix_fmt_octal">Octal bytes (OCT)</string>
+
+    <string name="radix_hint_hex">e.g. 48 65 6C 6C 6F or 0xE4,0xBD,0xA0</string>
+    <string name="radix_hint_utf8">Enter any text, including Unicode / Chinese</string>
+    <string name="radix_hint_ascii">Enter ASCII text (0x00–0x7F)</string>
+    <string name="radix_hint_binary">e.g. 01001000 01100101</string>
+    <string name="radix_hint_decimal">e.g. 72 101 108 108 111</string>
+    <string name="radix_hint_octal">e.g. 110 145 154 154 157</string>
+    <string name="radix_hint_number">Enter an integer in Base %1$d</string>
+
+    <string name="radix_label_ascii">ASCII</string>
+    <string name="radix_label_utf8">UTF-8 string</string>
+    <string name="radix_label_hex_spaced">Hex (spaced)</string>
+    <string name="radix_label_hex_compact">Hex (compact)</string>
+    <string name="radix_label_binary_bytes">Binary bytes (BIN)</string>
+    <string name="radix_label_decimal_bytes">Decimal bytes (DEC)</string>
+    <string name="radix_label_octal_bytes">Octal bytes (OCT)</string>
+    <string name="radix_label_bin">Binary (Base 2)</string>
+    <string name="radix_label_oct">Octal (Base 8)</string>
+    <string name="radix_label_dec">Decimal (Base 10)</string>
+    <string name="radix_label_hex">Hexadecimal (Base 16)</string>
+    <string name="radix_label_custom">Custom (Base %1$d)</string>
+    <string name="radix_label_ascii_preview">ASCII preview (big-endian bytes)</string>
+    <string name="radix_base_option">Base %1$d</string>
+    <string name="radix_base_option_named">Base %1$d (%2$s)</string>
+    <string name="radix_name_bin">Binary</string>
+    <string name="radix_name_oct">Octal</string>
+    <string name="radix_name_dec">Decimal</string>
+    <string name="radix_name_hex">Hexadecimal</string>
+
+    <string name="radix_status_bytes">%1$d bytes</string>
+    <string name="radix_status_number">Base %1$d integer</string>
+    <string name="radix_note_non_ascii">Contains bytes &gt; 0x7F (shown as .)</string>
+    <string name="radix_note_invalid_utf8">Invalid UTF-8 byte sequence (replaced)</string>
+    <string name="radix_blank" translatable="false">—</string>
+
+    <string name="radix_err_number">Invalid Base %1$d integer</string>
+    <string name="radix_err_hex">Invalid hexadecimal characters</string>
+    <string name="radix_err_hex_odd">Hex string length must be even, or separate bytes with spaces</string>
+    <string name="radix_err_non_ascii">Contains non-ASCII characters; switch to UTF-8 string</string>
+    <string name="radix_err_binary">Invalid binary bytes (use 8-bit groups or space-separated bytes)</string>
+    <string name="radix_err_decimal">Decimal bytes must be integers between 0 and 255</string>
+    <string name="radix_err_octal">Octal bytes must be octal values between 0 and 377</string>
+</resources>

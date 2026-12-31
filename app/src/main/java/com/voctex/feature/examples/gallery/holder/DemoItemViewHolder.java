@@ -6,25 +6,35 @@ import android.widget.TextView;
 import com.voctex.R;
 import com.voctex.core.ui.BaseRecyclerHolder;
 
-/**
- * Created by mac_xihao on 17/6/28.
- */
+/** 列表布局卡片视图持有者：支持单行标题或以换行符分隔的「标题 + 摘要」。 */
 public class DemoItemViewHolder extends BaseRecyclerHolder<String> {
+    private final TextView titleView;
+    private final TextView subtitleView;
 
-    private final TextView textView;
-
-    /** 从列表项根视图绑定示例控件。 */
     public DemoItemViewHolder(View itemView) {
         super(itemView);
-
-        textView = ((TextView) itemView.findViewById(R.id.holder_tablayout_ont_text));
-
+        titleView = itemView.findViewById(R.id.holder_tablayout_ont_text);
+        subtitleView = itemView.findViewById(R.id.holder_tablayout_subtitle);
     }
 
     @Override
     public void setData(String bean) {
         super.setData(bean);
-
-        textView.setText(bean);
+        if (bean == null) {
+            titleView.setText("");
+            subtitleView.setVisibility(View.GONE);
+            return;
+        }
+        int split = bean.indexOf('\n');
+        if (split >= 0) {
+            titleView.setText(bean.substring(0, split));
+            String subtitle = bean.substring(split + 1).trim();
+            subtitleView.setText(subtitle);
+            subtitleView.setVisibility(subtitle.isEmpty() ? View.GONE : View.VISIBLE);
+        } else {
+            titleView.setText(bean);
+            subtitleView.setText("");
+            subtitleView.setVisibility(View.GONE);
+        }
     }
 }

@@ -6,7 +6,7 @@
 
 Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 Android 示例应用。你可以用它记录本地备忘录，也可以从源码了解底部导航、滑动分页、自定义绘制和 Room 数据持久化。
 
-[快速运行](#快速运行) · [使用备忘录](#使用备忘录) · [使用汇率转换](#使用汇率转换) · [扫码与生成](#扫码与生成) · [项目架构](#项目架构) · [源码导航](#源码导航) · [构建与测试](#构建与测试)
+[快速运行](#快速运行) · [使用备忘录](#使用备忘录) · [使用汇率转换](#使用汇率转换) · [扫码与生成](#扫码与生成) · [NFC 读写](#nfc-读写) · [项目架构](#项目架构) · [源码导航](#源码导航) · [构建与测试](#构建与测试)
 
 ## 当前功能
 
@@ -14,7 +14,7 @@ Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 And
 
 | 标签 | 当前内容 |
 | --- | --- |
-| 推荐 | 默认打开，提供**备忘录**、**汇率转换**、**扫码与生成**和**更多功能**入口 |
+| 推荐 | 默认打开，提供**备忘录**、**汇率转换**、**扫码与生成**、**NFC 读写**和**更多功能**入口 |
 | 分类 | 按日常、界面和动效浏览 10 个功能，点星标收藏常用入口 |
 | 日历 | 按最后修改日期查看和编辑备忘录，有记录的日期下方带圆点 |
 | 个人 | 编辑昵称和签名、查看记录统计、打开备忘录或日历、选择外观主题 |
@@ -27,7 +27,7 @@ Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 And
 
 1. 打开仓库根目录，将 Gradle JDK 设为 17，在 SDK Manager 中确认已安装 API 37 平台和 Android SDK Build-Tools。
 2. 同步完成后，在 **Build Variants** 中为 `app` 选择 `keplerDebug`。
-3. 选择 Android 7.0（API 24）及以上的模拟器或已连接设备，运行 `app`。启动后应看到「推荐」页的「备忘录」「汇率转换」「扫码与生成」和「更多功能」卡片。
+3. 选择 Android 7.0（API 24）及以上的模拟器或已连接设备，运行 `app`。启动后应看到「推荐」页的「备忘录」「汇率转换」「扫码与生成」「NFC 读写」和「更多功能」卡片。
 
 ### 命令行
 
@@ -92,6 +92,22 @@ Kepler 是一个用 Java、Android Jetpack 和 Material Components 编写的 And
 
 遇到对焦慢、斜放条码难识别或复杂背景下等待时间长的问题，可查看[扫码识别与速度优化](docs/scan-optimization.md)，其中包含排查步骤、解码流程、性能复测和真机验证方法。
 
+## NFC 读写
+
+在支持 NFC 的手机上打开 **推荐 → NFC 读写**。仅在当前页面位于前台时扫描标签。
+
+1. **读取**时将标签贴近手机背面的 NFC 感应区，查看标签信息和 NDEF 文本或网址。网址不会自动打开。
+2. **写入会覆盖原有内容**，请先移开标签。选择「文本」或「网址」，输入内容，点击「写入标签…」并确认。网址须以 `https://` 或 `http://` 开头。
+3. 在 30 秒内贴近一枚可写标签，保持不动直到页面显示结果。已格式化的 NDEF 标签会自动读回核对。兼容的未格式化标签会先格式化并写入，请移开后再次贴近核对。
+
+每次确认仅尝试写入一次。取消、超时或离开页面后，需重新确认才能写入。只读或容量不足的 NDEF 标签不会被覆盖。
+
+点击右上角的 **历史记录**，按时间从新到旧查看成功读取和写入的 NDEF 消息。历史保存在本机的免备份目录中，不记录标签硬件编号。浏览历史时会暂停扫描。
+
+- 点击一条记录查看操作时间、消息大小和完整文本或网址。
+- 选择 **再次写入**，核对内容并确认，再贴近目标标签。应用会保留原消息中的记录顺序和类型，当前输入草稿不受影响。
+- 选择 **删除** 并确认，仅移除这一条本机记录，标签内容保持原样。
+
 ## 项目架构
 
 [应用模块](app/build.gradle) 通过 `implementation project(':codetools')` 引用独立的 [Android Library](codetools/build.gradle)。`:codetools` 包含工具界面、CameraX 相机预览、ZXing 编解码和图片读写，在[模块清单](codetools/src/main/AndroidManifest.xml)中声明页面和相机权限。两个模块均使用 Java 和 XML 布局。
@@ -129,6 +145,8 @@ flowchart LR
 | --- | --- |
 | 底部导航和侧边抽屉 | [MainActivity](app/src/main/java/com/voctex/feature/home/MainActivity.java) 绑定 `TabLayout`、`ViewPager2` 和 [首页布局](app/src/main/res/layout/activity_main.xml) |
 | 推荐页入口 | 在 [推荐页布局](app/src/main/res/layout/fragment_recommendations.xml) 添加视图，在 [RecommendationsFragment](app/src/main/java/com/voctex/feature/home/RecommendationsFragment.java) 的 `onViewCreated()` 绑定点击事件。新 Activity 在所属模块的清单中注册 |
+| NFC 读写 | [NfcReaderActivity](app/src/main/java/com/voctex/feature/examples/nfc/NfcReaderActivity.java) 管理前台扫描和单次写入确认，[NfcTags](app/src/main/java/com/voctex/feature/examples/nfc/NfcTags.java) 负责 NDEF 编解码及标签通信 |
+| NFC 历史记录 | [NfcHistoryPanel](app/src/main/java/com/voctex/feature/examples/nfc/NfcHistoryPanel.java) 展示摘要与详情，[NfcHistoryDatabase](app/src/main/java/com/voctex/data/nfc/NfcHistoryDatabase.java) 使用 Room 保存原始消息 |
 | 扫码与生成 | [CodeToolsActivity](codetools/src/main/java/com/voctex/codetools/CodeToolsActivity.java) 管理工具页，[ScanActivity](codetools/src/main/java/com/voctex/codetools/ScanActivity.java) 分析相机画面，[CodeCodec](codetools/src/main/java/com/voctex/codetools/CodeCodec.java) 负责生成和识别 |
 | 备忘录界面 | [NotesActivity](app/src/main/java/com/voctex/feature/notes/NotesActivity.java) 管理[列表和编辑页](app/src/main/res/layout/activity_notes.xml)、[列表项](app/src/main/res/layout/item_note.xml)及未保存提示 |
 | 汇率转换 | [CurrencyActivity](app/src/main/java/com/voctex/feature/currency/CurrencyActivity.java) 处理金额和币种选择，[CurrencyViewModel](app/src/main/java/com/voctex/feature/currency/CurrencyViewModel.java) 通过 [CurrencyRepository](app/src/main/java/com/voctex/data/currency/CurrencyRepository.java) 获取和缓存汇率，[ExchangeRates](app/src/main/java/com/voctex/data/currency/ExchangeRates.java) 负责换算 |
@@ -178,6 +196,7 @@ flowchart LR
 `-ProbolectricJdk=21` 只改变测试进程使用的 JDK。前两项测试无需连接设备。
 
 - [LaunchTest](app/src/test/java/com/voctex/feature/home/LaunchTest.java) 覆盖启动、页面重建、中文夜间模式、推荐页入口和分页联动。
+- [NfcReaderTest](app/src/test/java/com/voctex/feature/examples/nfc/NfcReaderTest.java) 使用模拟标签验证读写、取消、超时、历史重开、单条删除和原样重写。
 - [CurrencyTest](app/src/test/java/com/voctex/feature/currency/CurrencyTest.java) 覆盖汇率校验、金额舍入、币种互换、离线换算和页面恢复。
 - [MoreFeaturesTest](app/src/test/java/com/voctex/feature/examples/menu/MoreFeaturesTest.java) 覆盖轮播、示例跳转、主题切换和加载状态。
 - [CategoryTest](app/src/test/java/com/voctex/feature/categories/CategoryTest.java) 覆盖分组筛选、收藏恢复、卡片跳转和重复开关动画预览。
@@ -192,10 +211,8 @@ flowchart LR
 - 从桌面首次打开首页时，系统启动画面由首页延续约 0.8 秒。返回前台或恢复页面状态时跳过这段展示。Android 12 及以上的系统启动画面和 Android 8 及以上的自适应图标共用 [Kepler 矢量标志](app/src/main/res/drawable-v21/kepler_mark.xml)，旧版桌面图标使用 [Kepler 位图](Pics/kepler-logo.png)。
 - [示例页面基类](app/src/main/java/com/voctex/core/ui/DemoActivity.java) 使用 AppCompat 和 `OnBackPressedDispatcher` 处理返回操作。联系人示例使用 Activity Result API 申请权限。
 - [依赖配置](settings.gradle) 使用 Google Maven 与 Maven Central，Gradle 插件另使用 Gradle Plugin Portal。
-- 「更多功能」的轮播组件由 Maven Central 提供，在 [app/build.gradle](app/build.gradle) 中声明为 `io.github.voctex:banner:2.0.0`。该版本要求 Android 7.0（API 24）及以上。[FeatureMenuFragment](app/src/main/java/com/voctex/feature/examples/menu/FeatureMenuFragment.java) 使用 `schedule(2000, 4500)` 启动轮播，页面暂停时调用 `stop()`。
+- 「更多功能」的轮播组件由 Maven Central 提供，在 [app/build.gradle](app/build.gradle) 中声明为 `io.github.voctex:banner:2.1.0`。该版本要求 Android 7.0（API 24）及以上。[FeatureMenuFragment](app/src/main/java/com/voctex/feature/examples/menu/FeatureMenuFragment.java) 使用 `schedule(2000, 4500)` 启动轮播，页面暂停时调用 `stop()`，并支持内置 `BannerTransition` 切换动效及自定义 `IBannerIndicator`（跟手胶囊、数字角标、默认圆点）实时切换。
 
 ## 相关文章与联系
 
 [日间与夜间主题切换](http://blog.csdn.net/chen_xi_hao/article/details/74066757) · [Material Design 抽屉导航](http://blog.csdn.net/chen_xi_hao/article/details/73801136) · [FloatingActionButton 的隐藏与恢复](http://blog.csdn.net/chen_xi_hao/article/details/74347023)
-
-QQ 361561789 · [voctex@163.com](mailto:voctex@163.com)（邮箱较少查看）

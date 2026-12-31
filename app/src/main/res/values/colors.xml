@@ -196,4 +196,11 @@
     <color name="home_muted">#53667F</color>
     <color name="home_active">#006764</color>
     <color name="home_selection">#D2F5F0</color>
+    <color name="category_daily_bg">#D2F5F0</color>
+    <color name="category_daily_tint">#006764</color>
+    <color name="category_ui_bg">#DFE9FF</color>
+    <color name="category_ui_tint">#3556A0</color>
+    <color name="category_motion_bg">#FFEACD</color>
+    <color name="category_motion_tint">#914806</color>
+    <color name="category_card_ripple">#1A006764</color>
 </resources>

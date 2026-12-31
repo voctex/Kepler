@@ -1,0 +1,89 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true"
+    android:background="@color/colorPrimary">
+
+    <com.voctex.core.widget.KeplerToolbar
+        android:id="@+id/radix_toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="@string/radix_title">
+        <Button android:id="@+id/radix_clear" android:layout_gravity="end"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/radix_clear"
+            android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
+            android:background="?attr/selectableItemBackground" />
+    </com.voctex.core.widget.KeplerToolbar>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/home_canvas" android:clipToPadding="false" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/notes_card" android:orientation="horizontal"
+                android:padding="4dp">
+                <Button android:id="@+id/radix_mode_text"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:minHeight="48dp"
+                    android:text="@string/radix_mode_text" android:textAllCaps="false"
+                    android:textSize="15sp" android:textStyle="bold" />
+                <Button android:id="@+id/radix_mode_number"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:minHeight="48dp"
+                    android:text="@string/radix_mode_number" android:textAllCaps="false"
+                    android:textSize="15sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:background="@drawable/notes_card"
+                android:orientation="vertical" android:padding="18dp">
+                <TextView android:id="@+id/radix_source_label"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/radix_source_format" android:textColor="@color/home_muted"
+                    android:textSize="13sp" />
+                <Button android:id="@+id/radix_source_picker"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="48dp" android:gravity="start|center_vertical"
+                    android:background="?attr/selectableItemBackground" android:textAllCaps="false"
+                    android:textColor="@color/notes_ink" android:textSize="18sp" android:textStyle="bold"
+                    app:drawableRightCompat="@drawable/notes_arrow" app:drawableTint="@color/home_muted" />
+                <EditText android:id="@+id/radix_input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:fontFamily="monospace"
+                    android:gravity="top|start" android:inputType="textMultiLine|textNoSuggestions"
+                    android:minLines="2" android:maxLines="6"
+                    android:textColor="@color/notes_ink" android:textColorHint="@color/home_muted"
+                    android:textSize="18sp" />
+                <TextView android:id="@+id/radix_status"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:accessibilityLiveRegion="polite"
+                    android:textColor="@color/home_muted" android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/radix_text_results"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <include android:id="@+id/result_ascii" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_utf8" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_hex_spaced" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_hex_compact" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_binary_bytes" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_decimal_bytes" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_octal_bytes" layout="@layout/item_radix_result" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/radix_number_results"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:visibility="gone">
+                <include android:id="@+id/result_num_bin" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_num_oct" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_num_dec" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_num_hex" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_num_custom" layout="@layout/item_radix_result" />
+                <include android:id="@+id/result_num_ascii" layout="@layout/item_radix_result" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

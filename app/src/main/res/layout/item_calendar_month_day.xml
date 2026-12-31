@@ -1,0 +1,7 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+    android:minHeight="36dp" android:paddingTop="3dp" android:paddingBottom="2dp"
+    android:gravity="center" android:focusable="true" android:lines="2"
+    android:lineSpacingExtra="-2dp"
+    android:textSize="13sp" android:textColor="@color/home_tab_tint"
+    android:background="@drawable/calendar_day" />

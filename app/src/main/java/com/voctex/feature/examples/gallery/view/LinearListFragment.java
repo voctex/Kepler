@@ -1,27 +1,19 @@
 package com.voctex.feature.examples.gallery.view;
 
 import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.voctex.R;
-import com.voctex.core.ui.DemoFragment;
-import com.voctex.core.util.ToastUtils;
 import com.voctex.feature.examples.gallery.adapter.DemoListAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by mac_xihao on 17/6/28.
- * 线性列表
- */
+/** 线性单列列表布局示例。 */
 public class LinearListFragment extends PalettePageFragment {
     @Override
     protected int getLayout() {
@@ -30,34 +22,29 @@ public class LinearListFragment extends PalettePageFragment {
 
     @Override
     protected void initView() {
-        RecyclerView recyclerView = ((RecyclerView) mViewGroup.findViewById(R.id.tablayout1_recyclerview));
-
+        RecyclerView recyclerView = mViewGroup.findViewById(R.id.tablayout1_recyclerview);
         recyclerView.setHasFixedSize(true);
         recyclerView.setItemAnimator(new DefaultItemAnimator());
+        recyclerView.setLayoutManager(new LinearLayoutManager(mContext, LinearLayoutManager.VERTICAL, false));
 
-        //设置一个垂直方向的layout manager
-        int orientation = LinearLayoutManager.VERTICAL;
-        recyclerView.setLayoutManager(new LinearLayoutManager(mContext, orientation, false));
-
-        List<String> mList = new ArrayList<>();
-        for (int i = 0; i < 20; i++) {
-            mList.add("位置为：" + i);
+        List<String> items = new ArrayList<>();
+        String desc = getString(R.string.gallery_linear_desc);
+        for (int i = 1; i <= 18; i++) {
+            items.add(getString(R.string.gallery_item_title, i) + "\n" + desc);
         }
 
-        DemoListAdapter tabLayoutAdapter = new DemoListAdapter(recyclerView, mList);
-
-        recyclerView.setAdapter(tabLayoutAdapter);
-
+        DemoListAdapter adapter = new DemoListAdapter(recyclerView, items);
+        adapter.setOnItemClickListener((view, data, position) -> {
+            String text = String.valueOf(data);
+            String title = text.contains("\n") ? text.substring(0, text.indexOf('\n')) : text;
+            Snackbar.make(recyclerView, getString(R.string.gallery_item_clicked, title), Snackbar.LENGTH_SHORT).show();
+        });
+        recyclerView.setAdapter(adapter);
     }
 
-    /**
-     * 静态工厂方法需要一个int型的值来初始化fragment的参数，
-     * 然后返回新的fragment到调用者
-     */
     public static LinearListFragment newInstance() {
         LinearListFragment f = new LinearListFragment();
-        Bundle args = new Bundle();
-        f.setArguments(args);
+        f.setArguments(new Bundle());
         return f;
     }
 }

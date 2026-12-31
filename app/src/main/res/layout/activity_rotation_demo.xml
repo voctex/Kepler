@@ -5,15 +5,16 @@
     android:id="@+id/activity_rotation_demo"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
+    android:background="@color/colorPrimary"
+    android:fitsSystemWindows="true"
     tools:context="com.voctex.feature.examples.animation.RotationDemoActivity">
 
     <include layout="@layout/include_toolbar" />
 
-
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/home_canvas"
         android:padding="20dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -24,17 +25,16 @@
             android:layout_height="50dp"
             android:layout_marginTop="100dp" />
 
-
         <FrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
-            >
+            android:layout_marginTop="50dp">
 
             <ImageView
                 android:id="@+id/anim_circlr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
                 android:scaleType="fitXY"
                 android:src="@mipmap/ic_arc_gray" />
 
@@ -42,12 +42,10 @@
                 android:id="@+id/anim_arc"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
                 android:scaleType="fitXY"
                 android:src="@mipmap/ic_arc_long" />
-
-
         </FrameLayout>
-
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

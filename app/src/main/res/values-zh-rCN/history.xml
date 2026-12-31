@@ -1,0 +1,32 @@
+<resources>
+    <string name="history_title">历史上的今天</string>
+    <string name="history_hint">探索当天在历史上的重大事迹</string>
+    <string name="category_history_hint">回顾当天历史大事与人物</string>
+    <string name="history_refresh">刷新</string>
+    <string name="history_today">今天</string>
+    <string name="history_previous_day">前一天</string>
+    <string name="history_next_day">后一天</string>
+    <string name="history_filter_all">全部</string>
+    <string name="history_filter_events">历史事件</string>
+    <string name="history_filter_births">人物诞辰</string>
+    <string name="history_filter_deaths">人物逝世</string>
+    <string name="history_badge_event">事件</string>
+    <string name="history_badge_birth">诞辰</string>
+    <string name="history_badge_death">逝世</string>
+    <string name="history_year_ad">%1$d 年</string>
+    <string name="history_year_bc">公元前 %1$d 年</string>
+    <string name="history_years_ago">距今 %1$d 年</string>
+    <string name="history_this_year">当年</string>
+    <string name="history_summary_count">共 %1$d 条事迹</string>
+    <string name="history_source_loading">正在获取历史百科数据…</string>
+    <string name="history_source_online">在线历史百科 · 共 %1$d 条</string>
+    <string name="history_source_cached">本地缓存 · 共 %1$d 条</string>
+    <string name="history_source_builtin">离线当日精选 · 共 %1$d 条（联网可刷新更多）</string>
+    <string name="history_source_builtin_month">离线本月精选 · 共 %1$d 条（联网可刷新当日完整事迹）</string>
+    <string name="history_empty_category">该分类下暂无当天事迹</string>
+    <string name="history_copy">复制</string>
+    <string name="history_copied">已复制到剪贴板</string>
+    <string name="history_save_note">存为备忘录</string>
+    <string name="history_saved_note">已保存到备忘录</string>
+    <string name="history_close">关闭</string>
+</resources>

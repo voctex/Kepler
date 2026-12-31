@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.voctex.R;
+import com.voctex.core.widget.KeplerToolbar;
 import com.voctex.data.notes.Note;
 import com.voctex.data.notes.TestNotes;
 import com.voctex.feature.home.MainActivity;
@@ -44,7 +45,7 @@ public class NotesTest {
             confirm.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
             shadowOf(Looper.getMainLooper()).idle();
             assertEquals("临时记录", body.getText().toString());
-            activity.findViewById(R.id.notes_back).performClick();
+            activity.<KeplerToolbar>findViewById(R.id.notes_toolbar).performBackClick();
             confirm = (AlertDialog) ShadowDialog.getLatestDialog();
             confirm.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
             shadowOf(Looper.getMainLooper()).idle();
@@ -88,11 +89,11 @@ public class NotesTest {
         assertEquals(NotesViewModel.Result.READY, model.result.getValue());
     }
 
-    /** 等待 ViewPager2 布局后验证日历按周过滤、今天标记，以及从日历打开全文后直接返回。 */
+    /** 等待 ViewPager2 布局后验证「记录」页按周过滤、今天标记，以及从记录打开全文后直接返回。 */
     @Test
     public void calendarOpensUpdatedNote() throws InterruptedException {
         var app = RuntimeEnvironment.getApplication();
-        String text = "日历".repeat(120);
+        String text = "记录".repeat(120);
         try (var db = TestNotes.open(app)) {
             assertTrue(db.save(0, "今天", text));
         }
@@ -102,7 +103,7 @@ public class NotesTest {
             pager.setCurrentItem(2, false);
             shadowOf(Looper.getMainLooper()).idle();
             activity.getSupportFragmentManager().executePendingTransactions();
-            assertEquals("日历", activity.<com.google.android.material.tabs.TabLayout>findViewById(R.id.tabLayout).getTabAt(2).getText());
+            assertEquals("记录", activity.<com.google.android.material.tabs.TabLayout>findViewById(R.id.tabLayout).getTabAt(2).getText());
             ListView list = activity.findViewById(R.id.calendar_list);
             long deadline = System.nanoTime() + 5_000_000_000L;
             while (list.getCount() == 0 && System.nanoTime() < deadline) {
@@ -131,6 +132,122 @@ public class NotesTest {
                 editor.get().onBackPressed();
                 assertTrue(editor.get().isFinishing());
             }
+        }
+    }
+
+    /** 验证「记录」页月度统计、周/月日历切换、NFC 历史混合筛选及快捷新建备忘录。 */
+    @Test
+    public void recordsTabIntegratesNfcMonthViewAndQuickCreate() throws InterruptedException {
+        var app = RuntimeEnvironment.getApplication();
+        long now = System.currentTimeMillis();
+        try (var db = TestNotes.open(app)) {
+            assertTrue(db.save(0, "今日备忘", "内容"));
+        }
+        var io = java.util.concurrent.Executors.newSingleThreadExecutor();
+        try {
+            io.submit(() -> {
+                var nfcDb = com.voctex.data.nfc.NfcHistoryDatabase.open(app);
+                try {
+                    nfcDb.history().insert(new com.voctex.data.nfc.NfcHistoryDatabase.Entry(
+                            now, false, "门禁卡测试", new byte[]{1, 2}));
+                } finally {
+                    nfcDb.close();
+                }
+            }).get();
+        } catch (java.util.concurrent.ExecutionException e) {
+            throw new AssertionError(e);
+        } finally {
+            io.shutdown();
+        }
+
+        try (var home = Robolectric.buildActivity(MainActivity.class).setup()) {
+            MainActivity activity = home.get();
+            ViewPager2 pager = activity.findViewById(R.id.viewPager);
+            pager.setCurrentItem(2, false);
+            shadowOf(Looper.getMainLooper()).idle();
+            activity.getSupportFragmentManager().executePendingTransactions();
+
+            ListView list = activity.findViewById(R.id.calendar_list);
+            long deadline = System.nanoTime() + 5_000_000_000L;
+            while (list.getCount() < 2 && System.nanoTime() < deadline) {
+                Thread.sleep(10);
+                shadowOf(Looper.getMainLooper()).idle();
+            }
+            assertEquals(2, list.getCount());
+            assertEquals("2", activity.<TextView>findViewById(R.id.records_stat_month_value).getText().toString());
+            assertEquals("1", activity.<TextView>findViewById(R.id.records_stat_days_value).getText().toString());
+            assertEquals("1", activity.<TextView>findViewById(R.id.records_stat_notes_value).getText().toString());
+
+            // 切换到月视图并验证月历展开
+            assertEquals(View.GONE, activity.findViewById(R.id.calendar_month).getVisibility());
+            activity.findViewById(R.id.calendar_toggle_view).performClick();
+            assertEquals(View.VISIBLE, activity.findViewById(R.id.calendar_month).getVisibility());
+            assertEquals(View.GONE, activity.findViewById(R.id.calendar_week).getVisibility());
+
+            // 筛选 NFC 记录并点击直达 NFC 历史页
+            activity.findViewById(R.id.record_filter_nfc).performClick();
+            assertEquals(1, list.getCount());
+            list.performItemClick(list.getAdapter().getView(0, null, list), 0, 0);
+            var nfcIntent = shadowOf(activity).getNextStartedActivity();
+            assertEquals(com.voctex.feature.examples.nfc.NfcReaderActivity.class.getName(),
+                    nfcIntent.getComponent().getClassName());
+            assertTrue(nfcIntent.getBooleanExtra(
+                    com.voctex.feature.examples.nfc.NfcReaderActivity.EXTRA_OPEN_HISTORY, false));
+
+            // 筛选备忘录
+            activity.findViewById(R.id.record_filter_notes).performClick();
+            assertEquals(1, list.getCount());
+
+            // 点击「记一条」直接打开新建备忘录编辑页
+            activity.findViewById(R.id.calendar_add_note).performClick();
+            var createIntent = shadowOf(activity).getNextStartedActivity();
+            assertEquals(NotesActivity.class.getName(), createIntent.getComponent().getClassName());
+            assertTrue(createIntent.getBooleanExtra(NotesActivity.EXTRA_CREATE_NEW, false));
+            try (var editor = Robolectric.buildActivity(NotesActivity.class, createIntent).setup()) {
+                awaitReady(editor.get());
+                assertEquals(View.VISIBLE, editor.get().findViewById(R.id.notes_editor).getVisibility());
+                assertFalse(editor.get().<TextView>findViewById(R.id.notes_date).getText().toString().isEmpty());
+                assertFalse(editor.get().<TextView>findViewById(R.id.notes_time).getText().toString().isEmpty());
+                editor.get().onBackPressed();
+                assertTrue(editor.get().isFinishing());
+            }
+        }
+    }
+
+    /** 验证新建备忘录支持指定历史日期并在编辑页正确展示和按该日期保存。 */
+    @Test
+    public void newNoteDisplaysAndPersistsSelectedDate() throws InterruptedException {
+        java.util.Calendar target = java.util.Calendar.getInstance();
+        target.set(2026, java.util.Calendar.MAY, 15, 9, 30, 0);
+        target.set(java.util.Calendar.MILLISECOND, 0);
+        long targetMs = target.getTimeInMillis();
+
+        var intent = new android.content.Intent(RuntimeEnvironment.getApplication(), NotesActivity.class)
+                .putExtra(NotesActivity.EXTRA_CREATE_NEW, true)
+                .putExtra(NotesActivity.EXTRA_NOTE_DATE, targetMs);
+        try (var controller = Robolectric.buildActivity(NotesActivity.class, intent).setup()) {
+            var activity = controller.get();
+            awaitReady(activity);
+            String dateText = activity.<TextView>findViewById(R.id.notes_date).getText().toString();
+            assertTrue("Expected date text to contain 2026 and 15, got: " + dateText,
+                    dateText.contains("2026") && dateText.contains("15"));
+            assertFalse(activity.<TextView>findViewById(R.id.notes_time).getText().toString().isEmpty());
+
+            activity.<EditText>findViewById(R.id.notes_title).setText("指定日期备忘");
+            activity.findViewById(R.id.notes_action).performClick();
+            long deadline = System.nanoTime() + 5_000_000_000L;
+            while (!activity.isFinishing() && System.nanoTime() < deadline) {
+                Thread.sleep(10);
+                shadowOf(Looper.getMainLooper()).idle();
+            }
+            assertTrue(activity.isFinishing());
+        }
+
+        try (var db = TestNotes.open(RuntimeEnvironment.getApplication())) {
+            var rows = db.list();
+            assertEquals(1, rows.size());
+            assertEquals("指定日期备忘", rows.get(0).title);
+            assertEquals(targetMs, rows.get(0).updated);
         }
     }
 

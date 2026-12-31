@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp" android:height="64dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#FFF0D8" android:pathData="M32,0 a32,32 0,1 0,0,64 a32,32 0,1 0,0,-64" />
+    <path android:fillColor="#163453"
+        android:pathData="M18,13 H46 Q50,13 50,17 V47 Q50,51 46,51 H18 Q14,51 14,47 V17 Q14,13 18,13" />
+    <!-- 顶部装订扣 -->
+    <path android:strokeColor="#FFBC64" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M23,11 V17 M41,11 V17" />
+    <!-- 时间轴竖线与节点 -->
+    <path android:strokeColor="#77F5E7" android:strokeWidth="2.4" android:strokeLineCap="round"
+        android:pathData="M23,24 V43" />
+    <path android:fillColor="#FFBC64" android:pathData="M23,22 a3,3 0,1 0,0,6 a3,3 0,1 0,0,-6" />
+    <path android:fillColor="#77F5E7" android:pathData="M23,32 a2.6,2.6 0,1 0,0,5.2 a2.6,2.6 0,1 0,0,-5.2" />
+    <path android:fillColor="#77F5E7" android:pathData="M23,41 a2.6,2.6 0,1 0,0,5.2 a2.6,2.6 0,1 0,0,-5.2" />
+    <!-- 事迹条目线条 -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round"
+        android:pathData="M30,25 H43 M30,34.6 H41 M30,43.6 H38" />
+</vector>

@@ -23,7 +23,6 @@
         <item>@string/feature_loading</item>
         <item>@string/feature_toolbar</item>
         <item>@string/feature_collapsing_toolbar</item>
-        <item>@string/feature_contacts</item>
         <item>@string/feature_animation</item>
         <item>RxJava</item>
     </string-array>

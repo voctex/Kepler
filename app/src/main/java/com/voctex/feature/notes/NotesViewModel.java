@@ -66,8 +66,13 @@ public final class NotesViewModel extends AndroidViewModel {
 
     /** 写入指定记录，删除操作仅使用主键；成功后由界面刷新列表。 */
     void write(long id, String title, String body, boolean delete) {
+        write(id, title, body, System.currentTimeMillis(), delete);
+    }
+
+    /** 按指定记录时间戳写入或删除备忘录；成功后由界面刷新列表。 */
+    void write(long id, String title, String body, long updated, boolean delete) {
         execute(() -> {
-            boolean ok = delete ? db.delete(id) : db.save(id, title, body);
+            boolean ok = delete ? db.delete(id) : db.save(id, title, body, updated);
             mutableResult.postValue(ok ? Result.SAVED : Result.ERROR);
         });
     }

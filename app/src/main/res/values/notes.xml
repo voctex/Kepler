@@ -18,4 +18,6 @@
     <string name="notes_retry">Retry</string>
     <string name="notes_untitled">Untitled</string>
     <string name="notes_back">Back</string>
+    <string name="notes_date_change">Change note date</string>
+    <string name="notes_time_change">Change note time</string>
 </resources>

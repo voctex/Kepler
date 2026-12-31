@@ -1,0 +1,22 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="12dp" android:background="@drawable/notes_card"
+    android:orientation="vertical" android:padding="18dp">
+
+    <TextView android:id="@+id/section_tag"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:background="@drawable/category_badge"
+        android:paddingStart="8dp" android:paddingEnd="8dp"
+        android:paddingTop="3dp" android:paddingBottom="3dp"
+        android:textSize="11sp" android:textStyle="bold" />
+
+    <TextView android:id="@+id/section_title"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:textColor="@color/notes_ink"
+        android:textSize="18sp" android:textStyle="bold" />
+
+    <TextView android:id="@+id/section_body"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:lineSpacingMultiplier="1.3"
+        android:textColor="@color/home_muted" android:textSize="14sp" />
+</LinearLayout>

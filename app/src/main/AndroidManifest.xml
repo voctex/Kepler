@@ -4,7 +4,7 @@
     <!-- 是否支持Google硬件 -->
     <uses-feature
         android:name="android.hardware.nfc"
-        android:required="true"/>
+        android:required="false"/>
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
@@ -24,8 +24,6 @@
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
     <!-- 读取手机信息权限 -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    <!-- 读取联系人权限，上传联系人需要用到此权限 -->
-    <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <uses-permission android:name="android.permission.READ_SMS"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
 
@@ -44,9 +42,6 @@
             android:name="appKey"
             android:value="80536a4db9d49a075dad4ba86822046c"/>
         <meta-data
-            android:name="android.nfc.action.TECH_DISCOVERED"
-            android:resource="@xml/nfc_tech_filter"/>
-        <meta-data
             android:name="testData"
             android:value="test"/>
         <meta-data
@@ -58,6 +53,19 @@
             android:label="@string/currency_title"
             android:exported="false"
             android:windowSoftInputMode="adjustResize|stateHidden"
+            android:theme="@style/AppBaseTheme.Main" />
+
+        <activity
+            android:name=".feature.radix.RadixConverterActivity"
+            android:label="@string/radix_title"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:theme="@style/AppBaseTheme.Main" />
+
+        <activity
+            android:name=".feature.history.HistoryTodayActivity"
+            android:label="@string/history_title"
+            android:exported="false"
             android:theme="@style/AppBaseTheme.Main" />
 
         <activity
@@ -90,29 +98,26 @@
         </activity-alias>
         <activity
             android:name=".feature.examples.tabs.SlidingTabsActivity"
-            />
+            android:label="@string/category_tabs"
+            android:exported="false"
+            android:theme="@style/AppBaseTheme.Main" />
         <activity
             android:name=".feature.examples.nfc.NfcReaderActivity"
-            android:exported="true"
-            android:permission="android.permission.DISPATCH_NFC_MESSAGE"
-            android:launchMode="singleInstance"
-            android:screenOrientation="nosensor">
-            <intent-filter>
-                <action android:name="android.nfc.action.TECH_DISCOVERED"/>
-
-                <category android:name="android.intent.category.DEFAULT"/>
-            </intent-filter>
-
-            <meta-data
-                android:name="android.nfc.action.TECH_DISCOVERED"
-                android:resource="@xml/nfc_tech_filter"/>
-        </activity>
+            android:label="@string/nfc_title"
+            android:exported="false"
+            android:theme="@style/AppBaseTheme.Main"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
         <activity
             android:name=".feature.examples.animation.LoadingDemoActivity"
             />
         <activity
             android:name=".feature.examples.animation.RotationDemoActivity"
             />
+        <activity
+            android:name=".feature.examples.animation.WaveArcDemoActivity"
+            android:label="@string/category_wave"
+            android:exported="false"
+            android:theme="@style/AppBaseTheme.Main" />
         <activity
             android:name=".feature.examples.spinner.SpinnerDemoActivity"
             />
@@ -121,16 +126,16 @@
             android:name=".feature.examples.rx.RxJavaActivity"
             />
 
-        <!-- Contact -->
-        <activity
-            android:name=".feature.examples.contacts.ContactsDemoActivity"
-            />
         <activity
             android:name=".feature.examples.gallery.view.LayoutGalleryActivity"
-            />
+            android:label="@string/category_toolbar"
+            android:exported="false"
+            android:theme="@style/AppBaseTheme.Main" />
         <activity
             android:name=".feature.examples.gallery.view.CollapsingToolbarActivity"
-            />
+            android:label="@string/category_collapse"
+            android:exported="false"
+            android:theme="@style/AppBaseTheme.Main" />
         <activity android:name=".feature.examples.lifecycle.LifecycleDemoActivity">
         </activity>
     </application>

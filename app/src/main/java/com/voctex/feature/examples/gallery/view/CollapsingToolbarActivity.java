@@ -1,103 +1,118 @@
 package com.voctex.feature.examples.gallery.view;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
-import androidx.activity.OnBackPressedCallback;
-import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.annotation.ColorRes;
+import androidx.annotation.StringRes;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
-import com.google.android.material.appbar.CollapsingToolbarLayout;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.voctex.R;
 import com.voctex.core.ui.DemoActivity;
-import com.voctex.core.util.ToastUtils;
-import com.voctex.core.widget.KeplerToolbar;
+import com.voctex.databinding.ActivityCollapsingToolbarBinding;
+import com.voctex.databinding.ItemCollapsingSectionBinding;
 
-/**
- * Created by mac_xihao on 17/6/28.
- * 可伸缩的toolbar界面
- */
+/** 折叠工具栏示例：展示视差头图、渐变遮罩、吸顶标题过渡、实时折叠进度与悬浮回顶联动。 */
 public class CollapsingToolbarActivity extends DemoActivity {
+    private ActivityCollapsingToolbarBinding binding;
 
-    private WebView mWebView;
-
-    /** 初始化折叠页面并统一处理网页历史与系统返回。 */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_collapsing_toolbar);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(false);
+
+        binding = ActivityCollapsingToolbarBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         initView();
-        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
-            /** 优先回到上一个网页，没有历史记录时退出示例。 */
-            @Override public void handleOnBackPressed() {
-                if (mWebView.canGoBack()) mWebView.goBack();
-                else finish();
+    }
+
+    private void initView() {
+        setSupportActionBar(binding.collapsingToolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+        binding.collapsingToolbar.setNavigationOnClickListener(v -> finish());
+        binding.collapsingToolbarLayout.setTitle(getString(R.string.category_collapse));
+        applyBottomSystemBarInsets();
+
+        bindSection(binding.collapsingSec1, R.string.collapsing_sec1_tag,
+                R.string.collapsing_sec1_title, R.string.collapsing_sec1_body,
+                R.color.category_daily_bg, R.color.category_daily_tint);
+        bindSection(binding.collapsingSec2, R.string.collapsing_sec2_tag,
+                R.string.collapsing_sec2_title, R.string.collapsing_sec2_body,
+                R.color.category_ui_bg, R.color.category_ui_tint);
+        bindSection(binding.collapsingSec3, R.string.collapsing_sec3_tag,
+                R.string.collapsing_sec3_title, R.string.collapsing_sec3_body,
+                R.color.category_motion_bg, R.color.category_motion_tint);
+        bindSection(binding.collapsingSec4, R.string.collapsing_sec4_tag,
+                R.string.collapsing_sec4_title, R.string.collapsing_sec4_body,
+                R.color.category_daily_bg, R.color.category_daily_tint);
+
+        binding.collapsingAppbar.addOnOffsetChangedListener((appBarLayout, verticalOffset) -> {
+            int range = appBarLayout.getTotalScrollRange();
+            int percent = range <= 0 ? 0 : Math.min(100, Math.round(Math.abs(verticalOffset) * 100f / range));
+            binding.collapsingStatePercent.setText(percent + "%");
+            if (percent == 0) {
+                binding.collapsingStateLabel.setText(R.string.collapsing_state_expanded);
+            } else if (percent >= 98) {
+                binding.collapsingStateLabel.setText(R.string.collapsing_state_collapsed);
+            } else {
+                binding.collapsingStateLabel.setText(getString(R.string.collapsing_state_scrolling, percent));
             }
+        });
+
+        binding.collapsingFab.setOnClickListener(this::scrollToTop);
+    }
+
+    private void bindSection(ItemCollapsingSectionBinding card, @StringRes int tag,
+                             @StringRes int title, @StringRes int body,
+                             @ColorRes int bgRes, @ColorRes int tintRes) {
+        int bgColor = ContextCompat.getColor(this, bgRes);
+        int tintColor = ContextCompat.getColor(this, tintRes);
+        TextView tagView = card.sectionTag;
+        tagView.setText(tag);
+        tagView.setTextColor(tintColor);
+        ViewCompat.setBackgroundTintList(tagView, ColorStateList.valueOf(bgColor));
+        card.sectionTitle.setText(title);
+        card.sectionBody.setText(body);
+    }
+
+    /** 为滚动正文与悬浮按钮补充底部系统栏内边距/外边距，避免被手势导航条遮挡。 */
+    private void applyBottomSystemBarInsets() {
+        final int baseBottomPadding = binding.collapsingNestedscrollview.getPaddingBottom();
+        final int baseFabMargin = ((ViewGroup.MarginLayoutParams) binding.collapsingFab.getLayoutParams()).bottomMargin;
+        ViewCompat.setOnApplyWindowInsetsListener(binding.collapsingNestedscrollview, (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            view.setPaddingRelative(
+                    view.getPaddingStart(),
+                    view.getPaddingTop(),
+                    view.getPaddingEnd(),
+                    baseBottomPadding + bars.bottom
+            );
+            ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) binding.collapsingFab.getLayoutParams();
+            lp.bottomMargin = baseFabMargin + bars.bottom;
+            binding.collapsingFab.setLayoutParams(lp);
+            return insets;
         });
     }
 
-    /** 初始化折叠工具栏和加载 HTTPS 页面的 WebView。 */
-    private void initView(){
-        KeplerToolbar toolbar= ((KeplerToolbar) findViewById(R.id.collapsing_toolbar));
-        toolbar.setNavigationIcon(R.mipmap.ic_launcher);
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
-
-        //使用CollapsingToolbarLayout必须把title设置到CollapsingToolbarLayout上，设置到Toolbar上则不会显示
-        CollapsingToolbarLayout mCollapsingToolbarLayout = (CollapsingToolbarLayout) findViewById(R.id.collapsing_toolbar_layout);
-        mCollapsingToolbarLayout.setTitle("这是标题");
-        //通过CollapsingToolbarLayout修改字体颜色
-        mCollapsingToolbarLayout.setExpandedTitleColor(Color.WHITE);//设置还没收缩时状态下字体颜色
-        mCollapsingToolbarLayout.setCollapsedTitleTextColor(Color.WHITE);//设置收缩后Toolbar上字体的颜色
-        //toolbar navigationicon 改变返回按钮颜色
-//        final Drawable upArrow = getResources().getDrawable(R.drawable.vt_arrow);
-//        upArrow.setColorFilter(getResources().getColor(R.color.white), PorterDuff.Mode.SRC_ATOP);
-//        getSupportActionBar().setHomeAsUpIndicator(upArrow);
-
-//        mCollapsingToolbarLayout.setClipToPadding(false);
-
-//        ViewCompat.setOnApplyWindowInsetsListener(mCollapsingToolbarLayout, new OnApplyWindowInsetsListener() {
-//            @Override
-//            public WindowInsetsCompat onApplyWindowInsets(View v, WindowInsetsCompat insets) {
-//                //insets.replaceSystemWindowInsets(0, 0, 0, 0); 该行代码无效
-//                //  return insets.consumeSystemWindowInsets();
-//                return insets;
-//            }
-//        });
-
-
-        mWebView = (WebView) findViewById(R.id.collapsing_webview);
-        //设置支持js
-        mWebView.getSettings().setJavaScriptEnabled(true);
-        //!!设置跳转的页面始终在当前WebView打开
-        mWebView.setWebViewClient(new WebViewClient());
-        mWebView.loadUrl("https://www.baidu.com");
-
-
-        //
-
-        FloatingActionButton fab= ((FloatingActionButton) findViewById(R.id.collapsing_fab));
-        fab.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Snackbar.make(v,"floatingActionBtn",Snackbar.LENGTH_SHORT)
-                        .setAction("action", new View.OnClickListener() {
-                            @Override
-                            public void onClick(View v) {
-                                ToastUtils.s(mContext,"仙剑奇侠传");
-                            }
-                        }).show();
-            }
-        });
+    /** 平滑滚回顶部并展开折叠头图，同时给出轻提示反馈。 */
+    private void scrollToTop(View anchor) {
+        binding.collapsingNestedscrollview.smoothScrollTo(0, 0);
+        binding.collapsingAppbar.setExpanded(true, true);
+        Snackbar.make(anchor, R.string.collapsing_scroll_top, Snackbar.LENGTH_SHORT).show();
     }
 }

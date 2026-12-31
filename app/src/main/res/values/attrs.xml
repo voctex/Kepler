@@ -29,4 +29,12 @@
         <attr name="border_color" format="color"/>
         <attr name="border_width" format="dimension"/>
     </declare-styleable>
+
+    <declare-styleable name="KeplerToolbar">
+        <attr name="kt_showBack" format="boolean" />
+        <attr name="kt_immersive" format="boolean" />
+        <attr name="kt_actionText" format="string" />
+        <attr name="kt_actionTextColor" format="color" />
+        <attr name="kt_titleColor" format="color" />
+    </declare-styleable>
 </resources>

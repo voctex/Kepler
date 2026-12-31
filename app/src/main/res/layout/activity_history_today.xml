@@ -1,0 +1,95 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true"
+    android:background="@color/colorPrimary">
+
+    <com.voctex.core.widget.KeplerToolbar
+        android:id="@+id/history_toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="@string/history_title">
+        <Button android:id="@+id/history_refresh" android:layout_gravity="end"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/history_refresh"
+            android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
+            android:background="?attr/selectableItemBackground" />
+    </com.voctex.core.widget.KeplerToolbar>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/home_canvas" android:orientation="vertical"
+        android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="12dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/notes_card" android:orientation="vertical"
+            android:paddingStart="8dp" android:paddingEnd="8dp"
+            android:paddingTop="8dp" android:paddingBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/history_prev_day"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/history_previous_day"
+                    android:rotation="180" app:srcCompat="@drawable/notes_arrow"
+                    app:tint="@color/home_muted" />
+                <Button android:id="@+id/history_date"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:minHeight="44dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:textAllCaps="false" android:textColor="@color/notes_ink"
+                    android:textSize="20sp" android:textStyle="bold" />
+                <androidx.appcompat.widget.AppCompatImageButton
+                    android:id="@+id/history_next_day"
+                    android:layout_width="44dp" android:layout_height="44dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/history_next_day"
+                    app:srcCompat="@drawable/notes_arrow" app:tint="@color/home_muted" />
+                <Button android:id="@+id/history_today_btn"
+                    android:layout_width="wrap_content" android:layout_height="44dp"
+                    android:minWidth="48dp" android:paddingStart="10dp" android:paddingEnd="10dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:text="@string/history_today" android:textAllCaps="false"
+                    android:textColor="@color/home_active" android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/history_status"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/home_muted" android:textSize="13sp" />
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/history_loading"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:indeterminate="true" android:visibility="gone" />
+
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:layout_marginBottom="8dp"
+            android:fillViewport="true" android:scrollbars="none">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:id="@+id/history_filter_all" style="@style/CategoryFilter"
+                    android:text="@string/history_filter_all" />
+                <TextView android:id="@+id/history_filter_events" style="@style/CategoryFilter"
+                    android:text="@string/history_filter_events" />
+                <TextView android:id="@+id/history_filter_births" style="@style/CategoryFilter"
+                    android:text="@string/history_filter_births" />
+                <TextView android:id="@+id/history_filter_deaths" style="@style/CategoryFilter"
+                    android:text="@string/history_filter_deaths" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/history_list"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:clipToPadding="false" android:paddingBottom="16dp" />
+
+        <TextView android:id="@+id/history_empty"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:gravity="center" android:padding="24dp" android:visibility="gone"
+            android:text="@string/history_empty_category"
+            android:textColor="@color/home_muted" android:textSize="15sp" />
+    </LinearLayout>
+</LinearLayout>

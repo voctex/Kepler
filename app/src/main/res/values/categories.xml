@@ -1,6 +1,8 @@
 <resources>
     <string name="category_heading">Tools &amp; demos</string>
     <string name="category_count">%1$d items</string>
+    <string name="category_search_hint">Search tools or demos</string>
+    <string name="category_search_clear">Clear search</string>
     <string name="category_all">All</string>
     <string name="category_saved">Saved</string>
     <string name="category_daily">Tools</string>
@@ -10,20 +12,24 @@
     <string name="category_remove">Unsave %1$s</string>
     <string name="category_empty">No saved tools yet</string>
     <string name="category_hint">Tap the star on a card to keep it here.</string>
+    <string name="category_search_empty">No matching items</string>
+    <string name="category_search_empty_hint">Try a different keyword or browse all tools.</string>
     <string name="category_browse">Browse all</string>
     <string name="category_notes_hint">Write and edit notes</string>
-    <string name="category_calendar_hint">Browse notes by date</string>
+    <string name="category_calendar_hint">Timeline of notes &amp; NFC logs</string>
     <string name="category_currency_hint">Convert currencies</string>
+    <string name="category_codes_hint">Scan or generate QR &amp; barcodes</string>
+    <string name="category_nfc_hint">Read, write &amp; review NFC tags</string>
+    <string name="category_radix_hint">Hex, ASCII, UTF-8 &amp; base math</string>
     <string name="category_tabs">Sliding tabs</string>
     <string name="category_tabs_hint">Swipe between pages</string>
     <string name="category_toolbar">List layouts</string>
     <string name="category_toolbar_hint">List, grid and masonry</string>
     <string name="category_collapse">Collapsing bar</string>
     <string name="category_collapse_hint">Scroll to fold the header</string>
-    <string name="category_contacts_hint">Browse sample contacts</string>
     <string name="category_loading">Loading</string>
     <string name="category_loading_hint">From loading to empty</string>
     <string name="category_rotation_hint">Watch an image spin</string>
     <string name="category_wave">Ripples &amp; rings</string>
-    <string name="category_wave_hint">Preview two animations</string>
+    <string name="category_wave_hint">Interactive ripple &amp; arc lab</string>
 </resources>

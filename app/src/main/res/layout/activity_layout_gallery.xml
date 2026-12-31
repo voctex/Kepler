@@ -4,43 +4,42 @@
     android:id="@+id/tablayout_coordinator"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical">
+    android:background="@color/home_canvas"
+    android:fitsSystemWindows="true">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/tablayout_appbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/AppBaseTheme">
+        android:background="@color/colorPrimary"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-        <androidx.appcompat.widget.Toolbar
+        <com.voctex.core.widget.KeplerToolbar
             android:id="@+id/tablayout_toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:layout_scrollFlags="scroll|enterAlways"
-            app:navigationIcon="@mipmap/ic_launcher">
-
-        </androidx.appcompat.widget.Toolbar>
+            app:layout_scrollFlags="scroll|enterAlways|snap"
+            app:title="@string/category_toolbar" />
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tablayout_tabs"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:tabIndicatorColor="#26c6da"
-            app:tabSelectedTextColor="#ff0000">
-
-        </com.google.android.material.tabs.TabLayout>
+            android:layout_height="48dp"
+            android:background="@android:color/transparent"
+            app:tabIndicatorColor="#77F5E7"
+            app:tabIndicatorFullWidth="false"
+            app:tabIndicatorHeight="3dp"
+            app:tabRippleColor="#33FFFFFF"
+            app:tabSelectedTextColor="@android:color/white"
+            app:tabTextAppearance="@style/HomeTabLabel"
+            app:tabTextColor="#B3FFFFFF" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/tablayout_viewpager"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
-        <!--@string/appbar_scrolling_view_behavior-->
-
-    </androidx.viewpager.widget.ViewPager>
-
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

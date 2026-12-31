@@ -1,0 +1,63 @@
+<resources>
+    <string name="radix_title">进制转换</string>
+    <string name="radix_hint">16进制转ASCII、字符串及多进制互转</string>
+    <string name="radix_clear">清空</string>
+    <string name="radix_copy">复制</string>
+    <string name="radix_copied">已复制到剪贴板</string>
+    <string name="radix_mode_text">Hex / 文本</string>
+    <string name="radix_mode_number">数值进制</string>
+    <string name="radix_source_format">输入格式</string>
+    <string name="radix_source_base">原进制</string>
+    <string name="radix_choose_format">选择输入格式</string>
+    <string name="radix_choose_source_base">选择原进制</string>
+    <string name="radix_choose_target_base">选择自定义进制</string>
+    <string name="radix_change_base">切换</string>
+
+    <string name="radix_fmt_hex">十六进制 (Hex)</string>
+    <string name="radix_fmt_utf8">UTF-8 字符串</string>
+    <string name="radix_fmt_ascii">ASCII 文本</string>
+    <string name="radix_fmt_binary">二进制字节 (BIN)</string>
+    <string name="radix_fmt_decimal">十进制字节 (DEC)</string>
+    <string name="radix_fmt_octal">八进制字节 (OCT)</string>
+
+    <string name="radix_hint_hex">例如：48 65 6C 6C 6F 或 0xE4,0xBD,0xA0</string>
+    <string name="radix_hint_utf8">输入任意中英文字符串或符号</string>
+    <string name="radix_hint_ascii">输入 ASCII 字符（0x00–0x7F）</string>
+    <string name="radix_hint_binary">例如：01001000 01100101</string>
+    <string name="radix_hint_decimal">例如：72 101 108 108 111</string>
+    <string name="radix_hint_octal">例如：110 145 154 154 157</string>
+    <string name="radix_hint_number">输入 %1$d 进制整数</string>
+
+    <string name="radix_label_ascii">ASCII 文本</string>
+    <string name="radix_label_utf8">UTF-8 字符串</string>
+    <string name="radix_label_hex_spaced">十六进制（空格分隔）</string>
+    <string name="radix_label_hex_compact">十六进制（连续）</string>
+    <string name="radix_label_binary_bytes">二进制字节 (BIN)</string>
+    <string name="radix_label_decimal_bytes">十进制字节 (DEC)</string>
+    <string name="radix_label_octal_bytes">八进制字节 (OCT)</string>
+    <string name="radix_label_bin">二进制 (BIN)</string>
+    <string name="radix_label_oct">八进制 (OCT)</string>
+    <string name="radix_label_dec">十进制 (DEC)</string>
+    <string name="radix_label_hex">十六进制 (HEX)</string>
+    <string name="radix_label_custom">自定义（%1$d 进制）</string>
+    <string name="radix_label_ascii_preview">ASCII 预览（按大端字节）</string>
+    <string name="radix_base_option">%1$d 进制</string>
+    <string name="radix_base_option_named">%1$d 进制（%2$s）</string>
+    <string name="radix_name_bin">二进制</string>
+    <string name="radix_name_oct">八进制</string>
+    <string name="radix_name_dec">十进制</string>
+    <string name="radix_name_hex">十六进制</string>
+
+    <string name="radix_status_bytes">共 %1$d 字节</string>
+    <string name="radix_status_number">%1$d 进制整数</string>
+    <string name="radix_note_non_ascii">包含非 ASCII 字节（已用 . 占位）</string>
+    <string name="radix_note_invalid_utf8">包含无效 UTF-8 字节序列（已替换）</string>
+
+    <string name="radix_err_number">不是有效的 %1$d 进制整数</string>
+    <string name="radix_err_hex">包含无效的十六进制字符</string>
+    <string name="radix_err_hex_odd">连续十六进制位数应为偶数，或用空格分隔字节</string>
+    <string name="radix_err_non_ascii">包含非 ASCII 字符，请切换到 UTF-8 字符串格式</string>
+    <string name="radix_err_binary">二进制字节无效（请每 8 位一组或用空格分隔）</string>
+    <string name="radix_err_decimal">十进制字节需为 0 到 255 之间的整数</string>
+    <string name="radix_err_octal">八进制字节需为 0 到 377 之间的八进制数</string>
+</resources>

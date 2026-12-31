@@ -1,22 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.appbar.AppBarLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:id="@+id/include_appbar"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
 
     <com.voctex.core.widget.KeplerToolbar
         android:id="@+id/include_toolbar"
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="?attr/colorPrimary"
         android:minHeight="?attr/actionBarSize"
-        android:layout_height="wrap_content"
-        app:navigationIcon="@drawable/selector_ic_back"
-        app:title="@string/app_name"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
-        app:theme="@style/AppBaseTheme.Toolbar">
-
-    </com.voctex.core.widget.KeplerToolbar>
+        app:title="@string/app_name" />
 
 </com.google.android.material.appbar.AppBarLayout>

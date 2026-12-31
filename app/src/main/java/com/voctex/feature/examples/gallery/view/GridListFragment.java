@@ -4,20 +4,16 @@ import android.os.Bundle;
 
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.snackbar.Snackbar;
 import com.voctex.R;
-import com.voctex.core.ui.DemoFragment;
 import com.voctex.feature.examples.gallery.adapter.DemoListAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Created by mac_xihao on 17/6/28.
- * 网格列表
- */
+/** 双列等宽网格布局示例。 */
 public class GridListFragment extends PalettePageFragment {
     @Override
     protected int getLayout() {
@@ -26,34 +22,29 @@ public class GridListFragment extends PalettePageFragment {
 
     @Override
     protected void initView() {
-        RecyclerView recyclerView = ((RecyclerView) mViewGroup.findViewById(R.id.tablayout2_recyclerview));
-
+        RecyclerView recyclerView = mViewGroup.findViewById(R.id.tablayout2_recyclerview);
         recyclerView.setHasFixedSize(true);
         recyclerView.setItemAnimator(new DefaultItemAnimator());
+        recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2, GridLayoutManager.VERTICAL, false));
 
-        //设置一个垂直方向的网格 manager
-        int orientation = GridLayoutManager.VERTICAL;
-        recyclerView.setLayoutManager(new GridLayoutManager(mContext, 2, orientation, false));
-
-        List<String> mList = new ArrayList<>();
-        for (int i = 0; i < 20; i++) {
-            mList.add("位置为：" + i);
+        List<String> items = new ArrayList<>();
+        String desc = getString(R.string.gallery_grid_desc);
+        for (int i = 1; i <= 18; i++) {
+            items.add(getString(R.string.gallery_item_title, i) + "\n" + desc);
         }
 
-        DemoListAdapter tabLayoutAdapter = new DemoListAdapter(recyclerView, mList);
-
-        recyclerView.setAdapter(tabLayoutAdapter);
-
+        DemoListAdapter adapter = new DemoListAdapter(recyclerView, items);
+        adapter.setOnItemClickListener((view, data, position) -> {
+            String text = String.valueOf(data);
+            String title = text.contains("\n") ? text.substring(0, text.indexOf('\n')) : text;
+            Snackbar.make(recyclerView, getString(R.string.gallery_item_clicked, title), Snackbar.LENGTH_SHORT).show();
+        });
+        recyclerView.setAdapter(adapter);
     }
 
-    /**
-     * 静态工厂方法需要一个int型的值来初始化fragment的参数，
-     * 然后返回新的fragment到调用者
-     */
     public static GridListFragment newInstance() {
         GridListFragment f = new GridListFragment();
-        Bundle args = new Bundle();
-        f.setArguments(args);
+        f.setArguments(new Bundle());
         return f;
     }
 }

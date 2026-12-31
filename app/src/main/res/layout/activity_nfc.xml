@@ -1,17 +1,102 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/activity_nfc"
-    android:orientation="vertical"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context="com.voctex.feature.examples.nfc.NfcReaderActivity">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true"
+    android:background="@color/colorPrimary">
 
-    <TextView
-        android:id="@+id/nfc_text"
-        android:textSize="16sp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+    <com.voctex.core.widget.KeplerToolbar
+        android:id="@+id/nfc_toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="56dp" android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="@string/nfc_title">
+        <Button android:id="@+id/nfc_history" android:layout_gravity="end"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:text="@string/nfc_history"
+            android:textColor="#77F5E7" android:textStyle="bold" android:textSize="16sp"
+            android:background="?attr/selectableItemBackground" />
+    </com.voctex.core.widget.KeplerToolbar>
 
+    <FrameLayout android:id="@+id/nfc_history_panel" android:visibility="gone"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/home_canvas">
+        <ListView android:id="@+id/nfc_history_list"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:padding="16dp"
+            android:divider="@android:color/transparent" android:dividerHeight="12dp" />
+        <TextView android:id="@+id/nfc_history_empty"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:padding="28dp"
+            android:textSize="16sp" android:textColor="@color/home_muted"
+            android:drawableTop="@drawable/nfc_tag" android:drawablePadding="16dp"
+            android:text="@string/nfc_history_empty" />
+    </FrameLayout>
+
+    <ScrollView android:id="@+id/nfc_scroll"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/home_canvas" android:clipToPadding="false" android:padding="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/notes_card" android:padding="20dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical">
+                    <ImageView android:layout_width="48dp" android:layout_height="48dp"
+                        android:src="@drawable/nfc_tag" android:importantForAccessibility="no" />
+                    <TextView android:id="@+id/nfc_status"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp" android:accessibilityLiveRegion="polite"
+                        android:textColor="@color/home_active" android:textStyle="bold" android:textSize="16sp" />
+                </LinearLayout>
+                <Button android:id="@+id/nfc_settings" android:visibility="gone"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/nfc_settings" android:textColor="@color/home_active"
+                    android:background="?attr/selectableItemBackground" />
+                <TextView android:id="@+id/nfc_tag_info" android:visibility="gone"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" android:textColor="@color/home_muted"
+                    android:textIsSelectable="true" android:textSize="13sp" />
+                <TextView android:id="@+id/nfc_text" android:visibility="gone"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:textColor="@color/notes_ink"
+                    android:textIsSelectable="true" android:textSize="17sp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="vertical"
+                android:background="@drawable/notes_card" android:padding="20dp">
+                <TextView android:id="@+id/nfc_write_heading"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/nfc_write_title" android:textStyle="bold"
+                    android:textSize="19sp" android:textColor="@color/notes_ink" />
+                <RadioGroup android:id="@+id/nfc_types"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="8dp">
+                    <RadioButton android:id="@+id/nfc_plain"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:checked="true" android:minHeight="48dp"
+                        android:text="@string/nfc_plain" android:textColor="@color/notes_ink" />
+                    <RadioButton android:id="@+id/nfc_url"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp" android:minHeight="48dp"
+                        android:text="@string/nfc_url" android:textColor="@color/notes_ink" />
+                </RadioGroup>
+                <EditText android:id="@+id/nfc_input"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textMultiLine" android:minLines="3" android:maxLines="6"
+                    android:gravity="top|start" android:hint="@string/nfc_input_hint"
+                    android:textColor="@color/notes_ink" android:textColorHint="@color/home_muted"
+                    android:textSize="17sp" />
+                <TextView android:id="@+id/nfc_write_tip"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:text="@string/nfc_write_hint"
+                    android:textColor="@color/home_muted" android:textSize="13sp" />
+                <Button android:id="@+id/nfc_write"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp" android:minHeight="48dp"
+                    android:text="@string/nfc_write" android:textStyle="bold"
+                    android:backgroundTint="@color/home_selection" android:textColor="@color/home_active" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
